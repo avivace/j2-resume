@@ -11,7 +11,7 @@ Your CV is a single JSON or YAML file, and it is the only thing you maintain. [`
 | `name`, `email`, `website`, `github`, `address`, `phone` | header; `github` also links the open source section |
 | `photo` | optional image file, shown round next to the name |
 | `intro` | paragraph under the header |
-| `work[]`: `position`, `place`, `field`, `period`, `description`, `skills` | professional experience; `field` is the small label on the right |
+| `work[]`: `position`, `company`, `url`, `location`, `field`, `period`, `description`, `skills` | professional experience: `company`, linked to `url` and followed by `location`; `field` is the small label on the right |
 | `publications[]`: `title`, `url`, `venue`, `year`, `abstract`, `note` | selected publications |
 | `languages[]`: `name`, `level` | `level` is a CEFR level (`A1` … `C2`) or `native` |
 | `education[]`, `certifications[]`: `school`, `title`, `field`, `period`, `subtitle`, `thesis` | education and certifications |
@@ -26,7 +26,9 @@ Text fields go into the document as they are, so they can use any LaTeX: links, 
 ```json
 {
     "position": "API Developer",
-    "place": "\\company{\\href{https://example.org}{Arcadia City Administration}}, Gallifrey",
+    "company": "Arcadia City Administration",
+    "url": "https://example.org",
+    "location": "Gallifrey",
     "period": "01/2453 -- ",
     "description": "Public APIs for the Law of Gallifrey.\n\\begin{itemize}\n\\item Psychic paper authentication.\n\\end{itemize}"
 }
@@ -37,7 +39,9 @@ The same entry in YAML, where LaTeX needs no extra escaping:
 ```yaml
 work:
   - position: API Developer
-    place: \company{\href{https://example.org}{Arcadia City Administration}}, Gallifrey
+    company: Arcadia City Administration
+    url: https://example.org
+    location: Gallifrey
     period: 01/2453 --
     description: |
       Public APIs for the Law of Gallifrey.
@@ -48,8 +52,10 @@ work:
 
 Two macros are defined in every template:
 
-- `\company{...}` for company names in `place`, styled the same whether or not they are links;
+- `\company{...}`, the look of company names, which the templates give to `company`;
 - `\cvlabel{...}` for small labels inside the text, e.g. `\cvlabel{Thesis}: ...`.
+
+Data written for older versions, with company and location in one `place` field (`place: \company{Arcadia City Administration}, Gallifrey`), still renders as before.
 
 ## Editing with agents and scripts
 

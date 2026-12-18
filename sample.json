@@ -13,7 +13,9 @@
     "work": [
         {
             "position": "API Developer",
-            "place": "\\company{\\href{https://example.org/arcadia}{Arcadia City Administration}}, Gallifrey",
+            "company": "Arcadia City Administration",
+            "url": "https://example.org/arcadia",
+            "location": "Gallifrey",
             "field": "Public sector, Time travel",
             "period": "01/2453 -- ",
             "description": "I design and maintain the public APIs exposing the ancient Law of Gallifrey.\n\\begin{itemize}\n\\item Exposed \\textit{time-travel-as-a-service} to 12 regenerations of citizens.\n\\item Implemented a psychic paper proof authentication protocol.\n\\item Wrote the developer documentation and onboarding guides.\n\\end{itemize}",
@@ -21,7 +23,8 @@
         },
         {
             "position": "Senior Researcher",
-            "place": "\\company{Time Lord Academy}, Mount Cadon",
+            "company": "Time Lord Academy",
+            "location": "Mount Cadon",
             "field": "Research",
             "period": "03/2440 -- 12/2452",
             "description": "Led a team of four researchers working on the stability of temporal corridors.\n\\begin{itemize}\n\\item Built a simulation of paradox propagation used by three other departments.\n\\item Presented the results at the Shadow Proclamation symposium.\n\\end{itemize}",
@@ -29,7 +32,8 @@
         },
         {
             "position": "Research Assistant",
-            "place": "\\company{Time Lord Academy}, Mount Cadon",
+            "company": "Time Lord Academy",
+            "location": "Mount Cadon",
             "field": "Research",
             "period": "09/2436 -- 02/2440",
             "description": "Maintained the Academy's archive of regeneration records and its search interface.",

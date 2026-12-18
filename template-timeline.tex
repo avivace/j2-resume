@@ -243,10 +243,13 @@
 
 \tlsection{PROFESSIONAL EXPERIENCE}
 
+% the employer line: company in the company style, linked to url, then the location;
+% data with the older single place field is printed as it is
+\jb{ macro place(e) }\jb{ if e.company }\company{\jb{ if e.url }\href{\jv{e.url}}{\jv{e.company}}\jb{ else }\jv{e.company}\jb{ endif }}\jb{ if e.location }, \jv{e.location}\jb{ endif }\jb{ else }\jv{e.place}\jb{ endif }\jb{ endmacro }
 \jb{ for experience in data.work }
 \jb{ set d = experience.period.split('--') }
-\jb{ set joinprev = loop.previtem is defined and loop.previtem.place == experience.place }
-\jb{ set joinnext = loop.nextitem is defined and loop.nextitem.place == experience.place }
+\jb{ set joinprev = loop.previtem is defined and place(loop.previtem) == place(experience) }
+\jb{ set joinnext = loop.nextitem is defined and place(loop.nextitem) == place(experience) }
 
 \needspace{8\baselineskip}
 \begin{tlentry}[breakable, tljob\jb{ if loop.first }, tlfirst\jb{ endif }\jb{ if loop.last }, tllast\jb{ endif }\jb{ if joinprev }, tljoinprev\jb{ endif }\jb{ if joinnext }, tljoinnext\jb{ endif }]{\tldates{\jv{d[0]|trim}}{\jb{ if d|length > 1 }\jb{ if d[1]|trim }\jv{d[1]|trim}\jb{ else }present\jb{ endif }\jb{ endif }}}
@@ -255,7 +258,7 @@
 % same employer as the entry above: no company line, field next to the position
 {\tlhead\sbb \jv{experience.position}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{experience.field}}}\par\nopagebreak
 \jb{ else }
-{\tlhead\sl \jv{experience.place}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{experience.field}}}\par\nopagebreak
+{\tlhead\sl \jv{place(experience)}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{experience.field}}}\par\nopagebreak
 \vspace{-10pt}
 {\tlhead\sbb \jv{experience.position}}\par\nopagebreak
 \jb{ endif }

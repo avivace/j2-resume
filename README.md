@@ -33,7 +33,7 @@ make timeline DATA=sample.json
 
 What the timeline layout does with the data:
 
-- consecutive roles at the same `place` (or degrees at the same `school`) are grouped: the place is printed once, the roles sit closer together and the later ones get a smaller grey dot;
+- consecutive roles at the same company and location (or degrees at the same `school`) are grouped: the company is printed once, the roles sit closer together and the later ones get a smaller grey dot;
 - `period` is split on `--` into the two dates of the left column; an empty end date prints *present*; education and certifications show only the last date;
 - each section (publications, languages, education, certifications, open source, projects) and each optional field (`photo`, `intro`, `skills`, `latest_url`, ...) appears only if it is in the data;
 - page breaks never split a bullet point, a skills line or an entry's header from its text.
@@ -45,7 +45,9 @@ What the timeline layout does with the data:
 ```yaml
 work:
   - position: API Developer
-    place: \company{Arcadia City Administration}, Gallifrey
+    company: Arcadia City Administration
+    url: https://example.org
+    location: Gallifrey
     period: 01/2453 --
     description: |
       Public APIs for the Law of Gallifrey.
@@ -59,7 +61,7 @@ work:
 | `name`, `email`, `website`, `github`, `address`, `phone` | header; `github` also links the open source section |
 | `photo` | optional image file, shown round next to the name |
 | `intro` | paragraph under the header |
-| `work[]`: `position`, `place`, `field`, `period`, `description`, `skills` | professional experience; `field` is the small label on the right |
+| `work[]`: `position`, `company`, `url`, `location`, `field`, `period`, `description`, `skills` | professional experience: `company`, linked to `url` and followed by `location`; `field` is the small label on the right |
 | `publications[]`: `title`, `url`, `venue`, `year`, `abstract`, `note` | selected publications |
 | `languages[]`: `name`, `level` | `level` is a CEFR level (`A1` ... `C2`) or `native`; the timeline shows it as dots |
 | `education[]`, `certifications[]`: `school`, `title`, `field`, `period`, `subtitle`, `thesis` | education and certifications |
@@ -69,8 +71,10 @@ work:
 
 Text fields are LaTeX, so they can contain `\href`, `\textbf`, lists and so on. Two macros are available in every template:
 
-- `\company{...}` for company names in `place`, styled the same whether or not they are links;
+- `\company{...}`, the look of company names, which the templates give to `company`;
 - `\cvlabel{...}` for small labels inside the text, e.g. `\cvlabel{Thesis}: ...`.
+
+Data written for older versions, with company and location in one `place` field, still renders as before.
 
 ## Architecture
 
@@ -162,7 +166,8 @@ This is your *JSON data source*:
     "work": [
         {
             "position": "API Developer",
-            "place": "Time Lord Academy (Mount Cadon)",
+            "company": "Time Lord Academy",
+            "location": "Mount Cadon",
             "field": "Untempered Schism",
             "period": "453 -- Present",
             "description": "Protecting the ancient Law of Gallifrey exposing time-travel-as-a-service. Implementing psychic paper proof authentication protocol."
@@ -200,7 +205,7 @@ This is how a Jinja2-templated LaTeX document looks like:
 
 
 \jb{ for experience in data.work }
-    {\sl \jv{experience.place} } \hfill \jv{experience.period}\\
+    {\sl \company{\jv{experience.company}}, \jv{experience.location} } \hfill \jv{experience.period}\\
     {\sbb \jv{experience.position} } \hfill \jv{experience.field}}\vspace{4pt} \\
     \small{\textcolor{darkgray}{
     \jv{experience.description}

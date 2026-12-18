@@ -138,12 +138,15 @@
 
 \vspace{12pt} % Gap between title and text
 
+% the employer line: company in the company style, linked to url, then the location;
+% data with the older single place field is printed as it is
+\jb{ macro place(e) }\jb{ if e.company }\company{\jb{ if e.url }\href{\jv{e.url}}{\jv{e.company}}\jb{ else }\jv{e.company}\jb{ endif }}\jb{ if e.location }, \jv{e.location}\jb{ endif }\jb{ else }\jv{e.place}\jb{ endif }\jb{ endmacro }
 \jb{ for experience in data.work }
 
 \needspace{6\baselineskip}
 \par\noindent
 \normalsize
-{\sl \jv{experience.place} } \hfill \jv{experience.period}\par
+{\sl \jv{place(experience)} } \hfill \jv{experience.period}\par
 \vspace{-10pt}
 {\sbb \jv{experience.position} } \hfill \footnotesize{\jv{experience.field}}\par
 \vspace{-6pt}
