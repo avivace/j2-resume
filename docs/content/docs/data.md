@@ -4,7 +4,7 @@ summary: Every field the templates use, the JSON Schema that describes them, and
 weight: 3
 ---
 
-Your CV is a single JSON or YAML file, and it is the only thing you maintain. [`sample.json`](https://github.com/avivace/j2-resume/blob/master/sample.json) uses every field the templates know about: start from a copy of it. (Its last project is a tribute to *Heaven Sent*.)
+Your CV is a single JSON or YAML file, and it is the only thing you maintain. [`sample.json`](https://github.com/avivace/j2-resume/blob/master/sample.json) uses every field the templates know about: start from a copy of it.
 
 | Field | Used for |
 |---|---|

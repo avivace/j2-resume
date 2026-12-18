@@ -6,10 +6,15 @@ weight: 1
 
 ## With Docker
 
-The image at `ghcr.io/avivace/j2-resume` has everything installed, so you can skip the requirements below. In the folder with your data:
+The image at `ghcr.io/avivace/j2-resume` has everything installed, so you can skip the requirements below. Download the example data from the repository:
 
 ```bash
 curl -O https://raw.githubusercontent.com/avivace/j2-resume/master/sample.json
+```
+
+Then render it, from the same folder:
+
+```bash
 docker run --rm -v "$PWD:/cv" ghcr.io/avivace/j2-resume sample.json
 ```
 
