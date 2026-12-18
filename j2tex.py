@@ -48,11 +48,11 @@ def usage():
 
 def render(input_file, template_file, output_file):
     latex_jinja_env = jinja2.Environment(
-        block_start_string='\jb{',
+        block_start_string=r'\jb{',
         block_end_string='}',
-        variable_start_string='\jv{',
+        variable_start_string=r'\jv{',
         variable_end_string='}',
-        comment_start_string='\#{',
+        comment_start_string=r'\#{',
         comment_end_string='}',
         line_statement_prefix='j%%',
         line_comment_prefix='%#',
