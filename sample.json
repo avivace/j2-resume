@@ -65,7 +65,8 @@
         {
             "title": "Master of Science",
             "field": "Computational Science and Engineering",
-            "school": "Time Lord Academy (Mount Cadon)",
+            "school": "Time Lord Academy",
+            "location": "Mount Cadon",
             "period": "2434 -- 2436",
             "subtitle": "Electives: Temporal Mechanics, Distributed Systems, Applied Paradoxes.",
             "thesis": "\\cvlabel{Thesis}: Indexing regeneration records at scale"
@@ -73,7 +74,8 @@
         {
             "title": "Bachelor's Degree",
             "field": "Engineering Science",
-            "school": "Time Lord Academy (Mount Cadon)",
+            "school": "Time Lord Academy",
+            "location": "Mount Cadon",
             "period": "2431 -- 2434",
             "thesis": "\\cvlabel{Thesis}: A survey of TARDIS console interfaces"
         },

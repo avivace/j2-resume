@@ -14,7 +14,7 @@ Your CV is a single JSON or YAML file, and it is the only thing you maintain. [`
 | `work[]`: `position`, `company`, `url`, `location`, `field`, `period`, `description`, `skills` | professional experience: `company`, linked to `url` and followed by `location`; `field` is the small label on the right |
 | `publications[]`: `title`, `url`, `venue`, `year`, `abstract`, `note` | selected publications |
 | `languages[]`: `name`, `level` | `level` is a CEFR level (`A1` … `C2`) or `native` |
-| `education[]`, `certifications[]`: `school`, `title`, `field`, `period`, `subtitle`, `thesis` | education and certifications |
+| `education[]`, `certifications[]`: `title`, `field`, `school`, `location`, `period`, `subtitle`, `thesis` | education and certifications: `school`, followed by `location` |
 | `open_source[]`, `selected_projects[]`: `name`, `tech`, `period`, `description` | projects; `period` is optional |
 | `hobbies` | plain layout only |
 | `latest_url` | a note on the last page pointing to the latest version |

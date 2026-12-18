@@ -97,6 +97,8 @@
 %	EDUCATION SECTION
 %----------------------------------------------------------------------------------------
 
+% the school line: the school, then its location
+\jb{ macro school(e) }\jv{e.school}\jb{ if e.location }, \jv{e.location}\jb{ endif }\jb{ endmacro }
 \jb{ if data.education }
 \vspace{8pt}
 {\Large \section{\centerline{EDUCATION}}}
@@ -104,7 +106,7 @@
 \vspace{10pt} % Gap between title and text
 
 \jb{ for edu in data.education }
-{\sl \jv{edu.school}} \hfill \jv{edu.period} \\ 
+{\sl \jv{school(edu)}} \hfill \jv{edu.period} \\ 
 \textbf{ \jv{edu.title}}\jb{ if edu.field }, \jv{edu.field}\jb{ endif }
 \jb{ if edu.subtitle }
 \\ \jv{edu.subtitle}

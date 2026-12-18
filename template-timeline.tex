@@ -322,19 +322,21 @@
 %	EDUCATION SECTION
 %----------------------------------------------------------------------------------------
 
+% the school line: the school, then its location
+\jb{ macro school(e) }\jv{e.school}\jb{ if e.location }, \jv{e.location}\jb{ endif }\jb{ endmacro }
 
 \jb{ if data.education }
 \tlsection{EDUCATION}
 
 \jb{ for edu in data.education }
 \jb{ set d = (edu.period or '').split('--') }
-\jb{ set joinprev = loop.previtem is defined and loop.previtem.school == edu.school }
-\jb{ set joinnext = loop.nextitem is defined and loop.nextitem.school == edu.school }
+\jb{ set joinprev = loop.previtem is defined and school(loop.previtem) == school(edu) }
+\jb{ set joinnext = loop.nextitem is defined and school(loop.nextitem) == school(edu) }
 \needspace{6\baselineskip}
 \begin{tlentry}[tljob\jb{ if loop.first }, tlfirst\jb{ endif }\jb{ if loop.last }, tllast\jb{ endif }\jb{ if joinprev }, tljoinprev\jb{ endif }\jb{ if joinnext }, tljoinnext\jb{ endif }]{\tldates{\jv{d[-1]|trim}}{}}
 \normalsize
 \jb{ if not joinprev }
-{\tlhead\sl \jv{edu.school}}\par\nopagebreak
+{\tlhead\sl \jv{school(edu)}}\par\nopagebreak
 \vspace{-10pt}
 \jb{ endif }
 {\tlhead{\sbb \jv{edu.title}}\jb{ if edu.field }, \jv{edu.field}\jb{ endif }}\par\nopagebreak
@@ -356,13 +358,13 @@
 
 \jb{ for edu in data.certifications }
 \jb{ set d = (edu.period or '').split('--') }
-\jb{ set joinprev = loop.previtem is defined and loop.previtem.school == edu.school }
-\jb{ set joinnext = loop.nextitem is defined and loop.nextitem.school == edu.school }
+\jb{ set joinprev = loop.previtem is defined and school(loop.previtem) == school(edu) }
+\jb{ set joinnext = loop.nextitem is defined and school(loop.nextitem) == school(edu) }
 \needspace{6\baselineskip}
 \begin{tlentry}[tljob\jb{ if loop.first }, tlfirst\jb{ endif }\jb{ if loop.last }, tllast\jb{ endif }\jb{ if joinprev }, tljoinprev\jb{ endif }\jb{ if joinnext }, tljoinnext\jb{ endif }]{\tldates{\jv{d[-1]|trim}}{}}
 \normalsize
 \jb{ if not joinprev }
-{\tlhead\sl \jv{edu.school}}\par\nopagebreak
+{\tlhead\sl \jv{school(edu)}}\par\nopagebreak
 \vspace{-10pt}
 \jb{ endif }
 {\tlhead{\sbb \jv{edu.title}}\jb{ if edu.field }, \jv{edu.field}\jb{ endif }}\par\nopagebreak

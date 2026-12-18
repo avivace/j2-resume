@@ -22,7 +22,7 @@ Two columns: the dates sit in the left column, on a vertical timeline, and every
 
 ![The timeline layout](timeline_sample.png)
 
-- Consecutive roles at the same company and location (or degrees at the same `school`) are grouped: the company is printed once, the roles sit closer together and the later ones get a smaller grey dot.
+- Consecutive roles at the same company and location (or degrees at the same school and location) are grouped: the company is printed once, the roles sit closer together and the later ones get a smaller grey dot.
 - `period` is split on `--` into the two dates of the left column; an empty end date prints *present*. Education and certifications show only the last date.
 - Languages are shown with their CEFR level and a six-dot meter.
 - Sections and optional fields only appear when they are in the data.

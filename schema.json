@@ -179,7 +179,11 @@
                     "type": "string"
                 },
                 "school": {
-                    "description": "The school or issuer; consecutive entries with the same school are grouped in the timeline layout.",
+                    "description": "The school or issuer; consecutive entries with the same school and location are grouped in the timeline layout.",
+                    "type": "string"
+                },
+                "location": {
+                    "description": "Where the school is, printed after it, e.g. Wien, Austria.",
                     "type": "string"
                 },
                 "period": { "$ref": "#/$defs/period" },

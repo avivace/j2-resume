@@ -209,6 +209,8 @@
 %----------------------------------------------------------------------------------------
 
 
+% the school line: the school, then its location
+\jb{ macro school(e) }\jv{e.school}\jb{ if e.location }, \jv{e.location}\jb{ endif }\jb{ endmacro }
 \jb{ if data.education }
 \needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=8}EDUCATION}}}
 
@@ -219,7 +221,7 @@
 
 \normalsize{
 
-{\sl \jv{edu.school}} \hfill \jv{edu.period} \\ 
+{\sl \jv{school(edu)}} \hfill \jv{edu.period} \\ 
 {\sbb \jv{edu.title}}\jb{ if edu.field}
 , \jv{edu.field} \jb{ endif}\vspace{5pt}}
 
@@ -246,7 +248,7 @@
 
 \normalsize{
 
-{\sl \jv{edu.school}} \hfill \jv{edu.period} \\ 
+{\sl \jv{school(edu)}} \hfill \jv{edu.period} \\ 
 {\sbb \jv{edu.title}}\jb{ if edu.field}
 , \jv{edu.field} \jb{ endif}\vspace{5pt}}
 

@@ -33,7 +33,7 @@ make timeline DATA=sample.json
 
 What the timeline layout does with the data:
 
-- consecutive roles at the same company and location (or degrees at the same `school`) are grouped: the company is printed once, the roles sit closer together and the later ones get a smaller grey dot;
+- consecutive roles at the same company and location (or degrees at the same school and location) are grouped: the company is printed once, the roles sit closer together and the later ones get a smaller grey dot;
 - `period` is split on `--` into the two dates of the left column; an empty end date prints *present*; education and certifications show only the last date;
 - each section (publications, languages, education, certifications, open source, projects) and each optional field (`photo`, `intro`, `skills`, `latest_url`, ...) appears only if it is in the data;
 - page breaks never split a bullet point, a skills line or an entry's header from its text.
@@ -64,7 +64,7 @@ work:
 | `work[]`: `position`, `company`, `url`, `location`, `field`, `period`, `description`, `skills` | professional experience: `company`, linked to `url` and followed by `location`; `field` is the small label on the right |
 | `publications[]`: `title`, `url`, `venue`, `year`, `abstract`, `note` | selected publications |
 | `languages[]`: `name`, `level` | `level` is a CEFR level (`A1` ... `C2`) or `native`; the timeline shows it as dots |
-| `education[]`, `certifications[]`: `school`, `title`, `field`, `period`, `subtitle`, `thesis` | education and certifications |
+| `education[]`, `certifications[]`: `title`, `field`, `school`, `location`, `period`, `subtitle`, `thesis` | education and certifications: `school`, followed by `location` |
 | `open_source[]`, `selected_projects[]`: `name`, `tech`, `period`, `description` | projects; `period` is optional |
 | `hobbies` | plain layout only |
 | `latest_url` | a note on the last page pointing to the latest version |
