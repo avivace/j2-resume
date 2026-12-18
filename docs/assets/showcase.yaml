@@ -1,0 +1,32 @@
+name: Maximilian Mustermann
+email: max@mustermann.at
+address: Wien, Austria
+website: https://maxmusterman.com
+github: https://github.com/maxmusterman
+intro: >
+  API developer with \textbf{450 years of experience}
+  designing time-travel-as-a-service platforms.
+
+work:
+  - position: API Developer
+    place: \company{Arcadia City Administration}, Gallifrey
+    field: Public sector, Time travel
+    period: 01/2453 --
+    description: >
+      Public APIs exposing the ancient Law of Gallifrey,
+      used by 12 regenerations of citizens.
+    skills: API design, Python, PostgreSQL
+
+  - position: Senior Researcher
+    place: \company{Time Lord Academy}, Mount Cadon
+    field: Research
+    period: 03/2440 -- 12/2452
+    description: >
+      Punched through azbantium, once per iteration.
+    skills: Simulation, Rust, WebAssembly
+
+languages:
+  - name: Gallifreyan
+    level: native
+  - name: German
+    level: B1

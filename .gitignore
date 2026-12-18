@@ -12,3 +12,9 @@ base-resume.tex
 data.json
 data.yaml
 data.yml
+docs/public/
+docs/resources/
+docs/.hugo_build.lock
+# docs site sources, not generated output
+!docs/layouts/**/*.html
+!docs/assets/showcase.pdf

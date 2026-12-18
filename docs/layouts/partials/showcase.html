@@ -1,0 +1,69 @@
+{{- /* landing page: the YAML in docs/assets/showcase.yaml next to the PDF it renders to
+       (regenerate the image with `make showcase` from the repository root) */ -}}
+{{- $yaml := resources.Get "showcase.yaml" }}
+{{- $png := resources.Get "showcase.png" }}
+{{- $pdf := resources.Get "showcase.pdf" }}
+{{- if and $yaml $png $pdf }}
+{{- /* the same YAML, published as cv.yaml for the curl command */}}
+{{- $cv := $yaml | resources.Copy "cv.yaml" }}
+<section class="showcase" aria-label="From YAML to PDF">
+  <div class="quickstart">
+    <h2>Try it</h2>
+<pre><code><span class="t-p">$</span> <span class="t-c">curl</span> <span class="t-f">-O</span> <span class="t-i">{{ $cv.Permalink }}</span>
+<span class="t-p">$</span> <span class="t-c">docker</span> pull <span class="t-i">ghcr.io/avivace/j2-resume</span>
+<span class="t-p">$</span> <span class="t-c">docker</span> run <span class="t-f">--rm -v</span> <span class="t-s">"$PWD:/cv"</span> <span class="t-i">ghcr.io/avivace/j2-resume</span> cv.yaml</code></pre>
+  </div>
+  <div class="showcase-panes">
+    <figure class="pane pane-code">
+      <figcaption>cv.yaml</figcaption>
+      {{ highlight $yaml.Content "yaml" "" }}
+    </figure>
+    <div class="showcase-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <figure class="pane pane-pdf">
+      <figcaption><a href="{{ $pdf.RelPermalink }}">resume.pdf</a></figcaption>
+      <div class="paper">
+        {{- /* the PNG shows at once and stays if pdf.js can't load; pdf.js then draws the real PDF over it */}}
+        <div class="sheet" data-pdf="{{ $pdf.RelPermalink }}" style="aspect-ratio: {{ $png.Width }} / {{ $png.Height }}">
+          <img src="{{ $png.RelPermalink }}" width="{{ $png.Width }}" height="{{ $png.Height }}"
+               alt="The PDF rendered from cv.yaml">
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+<script type="module">
+  // page 1 of the real PDF, drawn by pdf.js, with its text selectable as in a PDF viewer
+  const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+  const sheet = document.querySelector(".showcase .sheet");
+  try {
+    const pdfjs = await import(PDFJS + "pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+    const page = await (await pdfjs.getDocument(sheet.dataset.pdf).promise).getPage(1);
+    let drawn = 0;
+    const draw = async () => {
+      const width = sheet.clientWidth;
+      if (!width || width === drawn) return;
+      drawn = width;
+      const scale = width / page.getViewport({ scale: 1 }).width;
+      const viewport = page.getViewport({ scale });
+      const ratio = window.devicePixelRatio || 1;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(viewport.width * ratio);
+      canvas.height = Math.floor(viewport.height * ratio);
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport, transform: [ratio, 0, 0, ratio, 0, 0] }).promise;
+      const text = document.createElement("div");
+      text.className = "textLayer";
+      text.style.setProperty("--scale-factor", scale);
+      await new pdfjs.TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport }).render();
+      sheet.replaceChildren(canvas, text);
+    };
+    await draw();
+    let timer;
+    new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(draw, 150); }).observe(sheet);
+  } catch (err) {
+    console.warn("pdf.js preview unavailable, keeping the image:", err);
+  }
+</script>
+{{- end }}

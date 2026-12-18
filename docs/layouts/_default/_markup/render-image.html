@@ -1,0 +1,4 @@
+{{- /* an image next to the page (page bundle) or in assets/: served with the site's base path */ -}}
+{{- $src := .Destination -}}
+{{- with or (.Page.Resources.Get $src) (resources.Get (strings.TrimPrefix "/" $src)) -}}{{- $src = .RelPermalink -}}{{- end -}}
+<img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">

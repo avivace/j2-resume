@@ -1,0 +1,11 @@
+{{- /* landing page cards, from params.features in hugo.yaml */ -}}
+{{- with site.Params.features }}
+<section class="features">
+  {{- range . }}
+  <article class="feature">
+    <h2>{{ .title }}</h2>
+    <p>{{ .text | markdownify }}</p>
+  </article>
+  {{- end }}
+</section>
+{{- end }}

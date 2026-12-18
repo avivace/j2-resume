@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Google+Sans+Code:wght@400;500&display=swap');
+
+:root {
+    --accent: #b71c1c; /* the CV templates' red */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    font-size: 1.1em;
+}
+
+h1, h2, h3, h4, h5, #menu, .logo, .entry-header h2 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+}
+
+code, pre, kbd {
+    font-family: 'Google Sans Code', 'Roboto Mono', monospace;
+    font-weight: 500;
+}
+
+/* CV previews are white pages: set them off from the background */
+.post-content img, .entry-cover img {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+.post-content a {
+    color: var(--accent);
+    box-shadow: 0 1px 0 var(--accent);
+}
+
+.dark .post-content a {
+    color: #ef9a9a;
+    box-shadow: 0 1px 0 #ef9a9a;
+}
+
+/* landing page intro: space between its paragraphs, links in the accent colour */
+.home-info .entry-content p + p {
+    margin-top: 0.8em;
+}
+
+.home-info .entry-content a {
+    color: var(--accent);
+    box-shadow: 0 1px 0 var(--accent);
+}
+
+.dark .home-info .entry-content a {
+    color: #ef9a9a;
+    box-shadow: 0 1px 0 #ef9a9a;
+}
+
+.home-info .entry-content ul {
+    list-style: disc;
+    padding-left: 1.3em;
+    margin: 0.8em 0;
+}
+
+.home-info .entry-content li {
+    margin: 0.3em 0;
+}
+
+.home-info .entry-content li::marker {
+    color: var(--accent);
+}
+
+.home-info .entry-content ul + p {
+    margin-top: 0.8em;
+}
+
+/* landing page feature cards: a thin border, nothing else */
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 8px 0 40px;
+}
+
+@media (max-width: 640px) {
+    .features { grid-template-columns: 1fr; }
+}
+
+.feature {
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.feature h2 {
+    font-size: 1.05em !important;
+    font-weight: 500;
+    margin: 0 0 6px;
+    color: var(--primary);
+}
+
+.feature p {
+    margin: 0;
+    font-size: 0.92em;
+    line-height: 1.55;
+    color: var(--secondary);
+}
+
+/* the intro no longer needs the theme's tall first-entry block */
+.home-info.first-entry {
+    min-height: 0;
+    margin-bottom: 32px;
+}
+
+/* landing page: YAML to PDF preview, wider than the text column */
+.showcase {
+    width: min(1060px, calc(100vw - 32px));
+    /* centred on the text column, without shifting the page width */
+    margin: 0 0 40px calc(50% - min(530px, 50vw - 16px));
+}
+
+.showcase-panes {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* the two sides: a file name over plain content, no window chrome */
+.pane {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pane figcaption {
+    margin: 0 0 10px;
+    font-family: 'Google Sans Code', 'Roboto Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+/* the YAML on the landing page: on the page background, Monokai colours
+   (Chroma's monokailight in light mode, monokai in dark mode) */
+.pane-code .highlight {
+    flex: 1;
+    margin: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.pane-code .highlight pre,
+.pane-code .highlight code {
+    background: transparent !important;
+    color: #272822;
+}
+
+.showcase .pane-code .chroma .nt { color: #f92672; }              /* keys */
+.showcase .pane-code .chroma .p { color: #111111; }               /* - : > */
+.showcase .pane-code .chroma .l,
+.showcase .pane-code .chroma .sd,
+.showcase .pane-code .chroma .m { color: #d88200; }               /* values */
+
+.dark .pane-code .highlight pre,
+.dark .pane-code .highlight code { color: #f8f8f2; }
+.dark .showcase .pane-code .chroma .p { color: #f8f8f2; }
+.dark .showcase .pane-code .chroma .l,
+.dark .showcase .pane-code .chroma .sd,
+.dark .showcase .pane-code .chroma .m { color: #e6db74; }
+
+.pane-code pre {
+    height: 100%;
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    border-radius: 0;
+}
+
+/* the PDF: a sheet of paper, its margins trimmed, filling the pane's height */
+.pane-pdf .paper {
+    position: relative;
+    flex: 1;
+    min-height: 420px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.pane-pdf .sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 113.3%;
+    margin: -6.7% 0 0 -6.7%;
+}
+
+.pane-pdf .sheet img,
+.pane-pdf .sheet canvas {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+}
+
+/* pdf.js text layer: invisible text over the drawn page, so it can be selected
+   (the rules pdf.js 4.10 needs, from its pdf_viewer.css) */
+.textLayer {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    text-align: initial;
+    line-height: 1;
+    text-size-adjust: none;
+    forced-color-adjust: none;
+    transform-origin: 0 0;
+    caret-color: CanvasText;
+    z-index: 0;
+}
+
+.textLayer :is(span, br) {
+    color: transparent;
+    position: absolute;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+}
+
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) { z-index: 1; }
+.textLayer span.markedContent { top: 0; height: 0; }
+.textLayer ::selection { background: rgba(183, 28, 28, 0.25); }
+.textLayer br::selection { background: transparent; }
+
+.textLayer .endOfContent {
+    display: block;
+    position: absolute;
+    inset: 100% 0 0;
+    z-index: 0;
+    cursor: default;
+    user-select: none;
+}
+
+.textLayer.selecting .endOfContent { top: 0; }
+
+.pane figcaption a {
+    color: inherit;
+    box-shadow: 0 1px 0 var(--border);
+}
+
+.pane figcaption a:hover {
+    color: var(--accent);
+    box-shadow: 0 1px 0 var(--accent);
+}
+
+/* fade the bottom of the page out */
+.pane-pdf .paper::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 60px;
+    background: linear-gradient(rgba(255, 255, 255, 0), #fff);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.showcase-arrow {
+    position: absolute;
+    top: 50%;
+    left: calc(100% / 2.1 * 1 - 4px);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--theme);
+    color: var(--accent);
+    z-index: 1;
+}
+
+.showcase-arrow svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* the quick start commands: centred, on the page background, Monokai colours
+   (light Monokai in light mode, Monokai in dark mode) */
+.quickstart {
+    margin: 8px 0 36px;
+    text-align: center;
+}
+
+.quickstart h2 {
+    margin: 0 0 14px;
+    font-size: 1.35em;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.quickstart pre {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
+    text-align: left;
+}
+
+.quickstart pre {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.9;
+    overflow-x: auto;
+    background: none !important;
+    color: #111111;
+}
+
+.quickstart pre code {
+    background: none !important;
+    padding: 0;
+    color: inherit;
+}
+
+.quickstart .t-p { color: #75715e; user-select: none; }
+.quickstart .t-c { color: #75af00; }
+.quickstart .t-f { color: #f92672; }
+.quickstart .t-s { color: #d88200; }
+.quickstart .t-i { color: #00a8c8; }
+
+.dark .quickstart pre { color: #f8f8f2; }
+.dark .quickstart .t-c { color: #a6e22e; }
+.dark .quickstart .t-f { color: #fd971f; }
+.dark .quickstart .t-s { color: #e6db74; }
+.dark .quickstart .t-i { color: #66d9ef; }
+
+.dark .showcase-arrow {
+    color: #ef9a9a;
+}
+
+@media (max-width: 760px) {
+    /* minmax(0, ...): the long YAML lines scroll instead of widening the page */
+    .showcase-panes { grid-template-columns: minmax(0, 1fr); }
+    .showcase-arrow { top: auto; left: 50%; transform: translate(-50%, -50%) rotate(90deg); display: none; }
+    .pane-pdf .paper { min-height: 0; aspect-ratio: 1 / 1; }
+}
+
+/* code blocks everywhere: on the page background with a thin border, Monokai colours
+   (generated with `hugo gen chromastyles`: monokailight in light mode, monokai in dark mode) */
+.post-content .highlight:not(table),
+.post-content .highlight pre,
+.post-content pre code {
+    background: transparent !important;
+}
+
+.post-content .highlight:not(table) {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.post-content pre code { color: #111111; }
+.dark .post-content pre code { color: #f8f8f2; }
+
+body:not(.dark) .bg { color: #272822; }
+body:not(.dark) .chroma { color: #272822; }
+body:not(.dark) .chroma .err { color: #960050; }
+body:not(.dark) .chroma .lnlinks { outline: none; text-decoration: none; color: inherit }
+body:not(.dark) .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+body:not(.dark) .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+body:not(.dark) .chroma .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
+body:not(.dark) .chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
+body:not(.dark) .chroma .line { display: flex; }
+body:not(.dark) .chroma .k { color: #00a8c8 }
+body:not(.dark) .chroma .kc { color: #00a8c8 }
+body:not(.dark) .chroma .kd { color: #00a8c8 }
+body:not(.dark) .chroma .kn { color: #f92672 }
+body:not(.dark) .chroma .kp { color: #00a8c8 }
+body:not(.dark) .chroma .kr { color: #00a8c8 }
+body:not(.dark) .chroma .kt { color: #00a8c8 }
+body:not(.dark) .chroma .n { color: #111111 }
+body:not(.dark) .chroma .na { color: #75af00 }
+body:not(.dark) .chroma .nb { color: #111111 }
+body:not(.dark) .chroma .bp { color: #111111 }
+body:not(.dark) .chroma .nc { color: #75af00 }
+body:not(.dark) .chroma .no { color: #00a8c8 }
+body:not(.dark) .chroma .nd { color: #75af00 }
+body:not(.dark) .chroma .ni { color: #111111 }
+body:not(.dark) .chroma .ne { color: #75af00 }
+body:not(.dark) .chroma .nf { color: #75af00 }
+body:not(.dark) .chroma .fm { color: #111111 }
+body:not(.dark) .chroma .nl { color: #111111 }
+body:not(.dark) .chroma .nn { color: #111111 }
+body:not(.dark) .chroma .nx { color: #75af00 }
+body:not(.dark) .chroma .py { color: #111111 }
+body:not(.dark) .chroma .nt { color: #f92672 }
+body:not(.dark) .chroma .nv { color: #111111 }
+body:not(.dark) .chroma .vc { color: #111111 }
+body:not(.dark) .chroma .vg { color: #111111 }
+body:not(.dark) .chroma .vi { color: #111111 }
+body:not(.dark) .chroma .vm { color: #111111 }
+body:not(.dark) .chroma .l { color: #ae81ff }
+body:not(.dark) .chroma .ld { color: #d88200 }
+body:not(.dark) .chroma .s { color: #d88200 }
+body:not(.dark) .chroma .sa { color: #d88200 }
+body:not(.dark) .chroma .sb { color: #d88200 }
+body:not(.dark) .chroma .sc { color: #d88200 }
+body:not(.dark) .chroma .dl { color: #d88200 }
+body:not(.dark) .chroma .sd { color: #d88200 }
+body:not(.dark) .chroma .s2 { color: #d88200 }
+body:not(.dark) .chroma .se { color: #8045ff }
+body:not(.dark) .chroma .sh { color: #d88200 }
+body:not(.dark) .chroma .si { color: #d88200 }
+body:not(.dark) .chroma .sx { color: #d88200 }
+body:not(.dark) .chroma .sr { color: #d88200 }
+body:not(.dark) .chroma .s1 { color: #d88200 }
+body:not(.dark) .chroma .ss { color: #d88200 }
+body:not(.dark) .chroma .m { color: #ae81ff }
+body:not(.dark) .chroma .mb { color: #ae81ff }
+body:not(.dark) .chroma .mf { color: #ae81ff }
+body:not(.dark) .chroma .mh { color: #ae81ff }
+body:not(.dark) .chroma .mi { color: #ae81ff }
+body:not(.dark) .chroma .il { color: #ae81ff }
+body:not(.dark) .chroma .mo { color: #ae81ff }
+body:not(.dark) .chroma .o { color: #f92672 }
+body:not(.dark) .chroma .ow { color: #f92672 }
+body:not(.dark) .chroma .p { color: #111111 }
+body:not(.dark) .chroma .c { color: #75715e }
+body:not(.dark) .chroma .ch { color: #75715e }
+body:not(.dark) .chroma .cm { color: #75715e }
+body:not(.dark) .chroma .c1 { color: #75715e }
+body:not(.dark) .chroma .cs { color: #75715e }
+body:not(.dark) .chroma .cp { color: #75715e }
+body:not(.dark) .chroma .cpf { color: #75715e }
+body:not(.dark) .chroma .ge { font-style: italic }
+body:not(.dark) .chroma .gs { font-weight: bold }
+body.dark .bg { color: #f8f8f2; }
+body.dark .chroma { color: #f8f8f2; }
+body.dark .chroma .err { color: #960050; }
+body.dark .chroma .lnlinks { outline: none; text-decoration: none; color: inherit }
+body.dark .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+body.dark .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+body.dark .chroma .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
+body.dark .chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
+body.dark .chroma .line { display: flex; }
+body.dark .chroma .k { color: #66d9ef }
+body.dark .chroma .kc { color: #66d9ef }
+body.dark .chroma .kd { color: #66d9ef }
+body.dark .chroma .kn { color: #f92672 }
+body.dark .chroma .kp { color: #66d9ef }
+body.dark .chroma .kr { color: #66d9ef }
+body.dark .chroma .kt { color: #66d9ef }
+body.dark .chroma .na { color: #a6e22e }
+body.dark .chroma .nc { color: #a6e22e }
+body.dark .chroma .no { color: #66d9ef }
+body.dark .chroma .nd { color: #a6e22e }
+body.dark .chroma .ne { color: #a6e22e }
+body.dark .chroma .nf { color: #a6e22e }
+body.dark .chroma .nx { color: #a6e22e }
+body.dark .chroma .nt { color: #f92672 }
+body.dark .chroma .l { color: #ae81ff }
+body.dark .chroma .ld { color: #e6db74 }
+body.dark .chroma .s { color: #e6db74 }
+body.dark .chroma .sa { color: #e6db74 }
+body.dark .chroma .sb { color: #e6db74 }
+body.dark .chroma .sc { color: #e6db74 }
+body.dark .chroma .dl { color: #e6db74 }
+body.dark .chroma .sd { color: #e6db74 }
+body.dark .chroma .s2 { color: #e6db74 }
+body.dark .chroma .se { color: #ae81ff }
+body.dark .chroma .sh { color: #e6db74 }
+body.dark .chroma .si { color: #e6db74 }
+body.dark .chroma .sx { color: #e6db74 }
+body.dark .chroma .sr { color: #e6db74 }
+body.dark .chroma .s1 { color: #e6db74 }
+body.dark .chroma .ss { color: #e6db74 }
+body.dark .chroma .m { color: #ae81ff }
+body.dark .chroma .mb { color: #ae81ff }
+body.dark .chroma .mf { color: #ae81ff }
+body.dark .chroma .mh { color: #ae81ff }
+body.dark .chroma .mi { color: #ae81ff }
+body.dark .chroma .il { color: #ae81ff }
+body.dark .chroma .mo { color: #ae81ff }
+body.dark .chroma .o { color: #f92672 }
+body.dark .chroma .ow { color: #f92672 }
+body.dark .chroma .c { color: #75715e }
+body.dark .chroma .ch { color: #75715e }
+body.dark .chroma .cm { color: #75715e }
+body.dark .chroma .c1 { color: #75715e }
+body.dark .chroma .cs { color: #75715e }
+body.dark .chroma .cp { color: #75715e }
+body.dark .chroma .cpf { color: #75715e }
+body.dark .chroma .gd { color: #f92672 }
+body.dark .chroma .ge { font-style: italic }
+body.dark .chroma .gi { color: #a6e22e }
+body.dark .chroma .gs { font-weight: bold }
+body.dark .chroma .gu { color: #75715e }

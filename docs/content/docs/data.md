@@ -1,0 +1,56 @@
+---
+title: Data format
+summary: Every field the templates use, and the two LaTeX macros available in the text.
+weight: 3
+---
+
+Your CV is a single JSON or YAML file, and it is the only thing you maintain. [`sample.json`](https://github.com/avivace/j2-resume/blob/master/sample.json) uses every field the templates know about: start from a copy of it. (Its last project is a tribute to *Heaven Sent*.)
+
+| Field | Used for |
+|---|---|
+| `name`, `email`, `website`, `github`, `address`, `phone` | header; `github` also links the open source section |
+| `photo` | optional image file, shown round next to the name |
+| `intro` | paragraph under the header |
+| `work[]`: `position`, `place`, `field`, `period`, `description`, `skills` | professional experience; `field` is the small label on the right |
+| `publications[]`: `title`, `url`, `venue`, `year`, `abstract`, `note` | selected publications |
+| `languages[]`: `name`, `level` | `level` is a CEFR level (`A1` … `C2`) or `native` |
+| `education[]`, `certifications[]`: `school`, `title`, `field`, `period`, `subtitle`, `thesis` | education and certifications |
+| `open_source[]`, `selected_projects[]`: `name`, `tech`, `period`, `description` | projects; `period` is optional |
+| `hobbies` | plain layout only |
+| `latest_url` | a note on the last page pointing to the latest version |
+
+## Text is LaTeX
+
+Text fields go into the document as they are, so they can use any LaTeX: links, emphasis, lists.
+
+```json
+{
+    "position": "API Developer",
+    "place": "\\company{\\href{https://example.org}{Arcadia City Administration}}, Gallifrey",
+    "period": "01/2453 -- ",
+    "description": "Public APIs for the Law of Gallifrey.\n\\begin{itemize}\n\\item Psychic paper authentication.\n\\end{itemize}"
+}
+```
+
+The same entry in YAML, where LaTeX needs no extra escaping:
+
+```yaml
+work:
+  - position: API Developer
+    place: \company{\href{https://example.org}{Arcadia City Administration}}, Gallifrey
+    period: 01/2453 --
+    description: |
+      Public APIs for the Law of Gallifrey.
+      \begin{itemize}
+      \item Psychic paper authentication.
+      \end{itemize}
+```
+
+Two macros are defined in every template:
+
+- `\company{...}` for company names in `place`, styled the same whether or not they are links;
+- `\cvlabel{...}` for small labels inside the text, e.g. `\cvlabel{Thesis}: ...`.
+
+## Editing with agents and scripts
+
+Because the whole CV is one structured file with a documented set of fields, it is easy to change programmatically. An AI agent can add a new job, reorder entries or tailor the skills for an application, and a script can merge data from elsewhere, all without touching any LaTeX. Rebuild the PDF and the layout adapts.

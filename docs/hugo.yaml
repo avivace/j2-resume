@@ -1,0 +1,62 @@
+# CI sets the real baseURL (the GitHub Pages address) with --baseURL
+baseURL: https://avivace.github.io/j2-resume/
+languageCode: en-us
+title: J2-résumé
+theme: ["PaperMod"]
+copyright: "Open source ([GPL-3.0](https://github.com/avivace/j2-resume/blob/master/LICENSE)), created and maintained by [Antonio Vivace](https://github.com/avivace) · [source on GitHub](https://github.com/avivace/j2-resume)"
+enableRobotsTXT: true
+
+params:
+  defaultTheme: auto
+  mainSections: ["docs"]
+  hidemeta: true
+  ShowReadingTime: false
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: false
+  ShowCodeCopyButtons: true
+  ShowToc: false
+  homeInfoParams:
+    Title: "A data-driven CV"
+    Content: |
+      Simple to maintain, to version and to create variants of: keep your CV in
+      one JSON or YAML file and let the templates take care of everything else,
+      rendering it into a [clean, professional PDF](https://avivace.com/cv.pdf).
+
+  # the cards under the landing page intro
+  features:
+    - title: Only the data to maintain
+      text: >
+        One JSON or YAML file. Keep it in git, diff every change, branch it for
+        a role or a language: layout, typography and page breaks are handled for you.
+    - title: A clean, professional look
+      text: >
+        Three LaTeX layouts render the same data, from a two-column timeline
+        to a plain single column, with careful typography and page breaks.
+    - title: Readable by ATS tools
+      text: >
+        Real, selectable text in embedded fonts, under standard section
+        headings and without hyphenation, so applicant tracking systems can parse it.
+    - title: Easy for agents
+      text: >
+        One structured file with documented fields: people, scripts and AI agents
+        can add a job or tailor the skills without touching any LaTeX.
+
+menu:
+  main:
+    - name: Getting started
+      url: docs/getting-started/
+      weight: 1
+    - name: Layouts
+      url: docs/layouts/
+      weight: 2
+    - name: Data format
+      url: docs/data/
+      weight: 3
+    - name: GitHub
+      url: https://github.com/avivace/j2-resume
+      weight: 4
+
+markup:
+  highlight:
+    noClasses: false
