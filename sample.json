@@ -2,29 +2,117 @@
     "name": "Maximilian Mustermann",
     "address": "Wien, Austria",
     "age": "44",
-    "phone": "(+43) 231 7484174 ",
+    "phone": "(+43) 231 7484174",
     "website": "https://maxmusterman.com",
     "github": "https://github.com/maxmusterman",
     "email": "max@mustermann.at",
+    "latest_url": "https://maxmusterman.com/cv.pdf",
 
-    "education": [
-        {
-            "title":"Bachelor's Degree",
-            "field":"Engineering Science",
-            "school":"Untempered Schism"
-        },
-        {
-            "title":"Master of Science",
-            "field":"Computational Science and Engineering",
-            "school":"Time Lord Academy (Mount Cadon)"
-        }
-    ],
+    "intro": "API developer with \\textbf{450 years of experience} designing \\textbf{time-travel-as-a-service} platforms for public administrations and research institutions. Comfortable across the whole stack, from psychic paper authentication protocols to the TARDIS console.\n\nI enjoy mentoring junior Time Lords and documenting the systems I build.",
+
     "work": [
         {
             "position": "API Developer",
-            "place": "Arcadia City Administration",
-            "period": "453 -- Present",
-            "description": "Protecting the ancient Law of Gallifrey exposing \\textit{time-travel-as-a-service}. Implementing psychic paper proof authentication protocol."
+            "place": "\\company{\\href{https://example.org/arcadia}{Arcadia City Administration}}, Gallifrey",
+            "field": "Public sector, Time travel",
+            "period": "01/2453 -- ",
+            "description": "I design and maintain the public APIs exposing the ancient Law of Gallifrey.\n\\begin{itemize}\n\\item Exposed \\textit{time-travel-as-a-service} to 12 regenerations of citizens.\n\\item Implemented a psychic paper proof authentication protocol.\n\\item Wrote the developer documentation and onboarding guides.\n\\end{itemize}",
+            "skills": "API design, Authentication protocols, Technical writing, Python, PostgreSQL"
+        },
+        {
+            "position": "Senior Researcher",
+            "place": "\\company{Time Lord Academy}, Mount Cadon",
+            "field": "Research",
+            "period": "03/2440 -- 12/2452",
+            "description": "Led a team of four researchers working on the stability of temporal corridors.\n\\begin{itemize}\n\\item Built a simulation of paradox propagation used by three other departments.\n\\item Presented the results at the Shadow Proclamation symposium.\n\\end{itemize}",
+            "skills": "Simulation, Team leadership, Rust, WebAssembly"
+        },
+        {
+            "position": "Research Assistant",
+            "place": "\\company{Time Lord Academy}, Mount Cadon",
+            "field": "Research",
+            "period": "09/2436 -- 02/2440",
+            "description": "Maintained the Academy's archive of regeneration records and its search interface.",
+            "skills": "Digital archives, JavaScript, Vue.js"
         }
-    ]
+    ],
+
+    "publications": [
+        {
+            "title": "Paradox Propagation in Temporal Corridors",
+            "url": "https://example.org/paradox-paper",
+            "venue": "Shadow Proclamation Symposium",
+            "year": "2451",
+            "abstract": "We describe a simulation of how small paradoxes propagate along temporal corridors, and propose a set of checks that keeps their effects local.",
+            "note": "Presented with a talk at the symposium (\\href{https://example.org/paradox-talk}{recording})."
+        }
+    ],
+
+    "languages": [
+        { "name": "Gallifreyan", "level": "native" },
+        { "name": "English", "level": "C1" },
+        { "name": "German", "level": "B1" },
+        { "name": "Dalek", "level": "A1" }
+    ],
+
+    "education": [
+        {
+            "title": "Master of Science",
+            "field": "Computational Science and Engineering",
+            "school": "Time Lord Academy (Mount Cadon)",
+            "period": "2434 -- 2436",
+            "subtitle": "Electives: Temporal Mechanics, Distributed Systems, Applied Paradoxes.",
+            "thesis": "\\cvlabel{Thesis}: Indexing regeneration records at scale"
+        },
+        {
+            "title": "Bachelor's Degree",
+            "field": "Engineering Science",
+            "school": "Time Lord Academy (Mount Cadon)",
+            "period": "2431 -- 2434",
+            "thesis": "\\cvlabel{Thesis}: A survey of TARDIS console interfaces"
+        },
+        {
+            "title": "Diploma",
+            "school": "Untempered Schism",
+            "period": "2426 -- 2431"
+        }
+    ],
+
+    "certifications": [
+        {
+            "title": "CTKA \\textendash{} Certified TARDIS Key Administrator",
+            "school": "The Shadow Proclamation",
+            "period": "2450",
+            "subtitle": "Credential ID \\texttt{SP-0042-TKA}"
+        }
+    ],
+
+    "open_source": [
+        {
+            "name": "\\href{https://github.com/maxmusterman/sonic}{sonic}",
+            "tech": "Rust, WebAssembly",
+            "period": "2445 -- present",
+            "description": "Open firmware for sonic screwdrivers, maintained with a small community of contributors.\n\\begin{itemize}\n\\item 1200 GitHub stars\n\\item 40 contributors\n\\end{itemize}"
+        }
+    ],
+
+    "selected_projects": [
+        {
+            "name": "Psychic Paper",
+            "tech": "Python",
+            "description": "A command line tool that generates credentials accepted by any reader. (University project)"
+        },
+        {
+            "name": "Console Atlas",
+            "tech": "Vue.js",
+            "description": "An interactive map of every known TARDIS console room."
+        },
+        {
+            "name": "Confession Dial",
+            "tech": "Azbantium, Teleporters",
+            "description": "An escape room where the rooms reset and the Veil follows you, slowly; a true confession buys you time. I AM IN 12."
+        }
+    ],
+
+    "hobbies": "Restoring old consoles, photography and typography."
 }

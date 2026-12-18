@@ -12,25 +12,50 @@
 %	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
 %----------------------------------------------------------------------------------------
 
-\documentclass[11pt]{res} % Use the res.cls style, the font size can be changed to 11pt or 12pt here
+\documentclass{res} % Use the res.cls style, the font size can be changed to 11pt or 12pt here
 
 \usepackage{fontspec,kantlipsum}
 \usepackage{hyperref,xcolor}
-\setmainfont{Inter}
-\setmainfont[
- BoldFont={Inter Semi Bold}, 
- ]{Inter}
+\usepackage{changepage}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{shadows.blur}
+\usepackage{needspace}
+\usepackage{etoolbox}
 
-\newfontfamily\sbb{Inter Semi Bold}
-\newfontfamily\headfont{Abel}
+% Never split a single bullet point across pages; breaks between bullets are fine.
+\AtBeginEnvironment{itemize}{\interlinepenalty=10000\relax}
+
+% Keep a short block (degree, certification, project) on one page.
+% samepage does not prevent breaks between paragraphs, a minipage does;
+% restore the document's \parskip, which minipage resets to 0.
+\newlength{\docparskip}
+\setlength{\docparskip}{\parskip}
+\newenvironment{block}
+  {\par\noindent\begin{minipage}[t]{\linewidth}\setlength{\parskip}{\docparskip}}
+  {\end{minipage}\par}
+
+\setmainfont[
+ BoldFont={Roboto Medium}, 
+ ]{Roboto}
+
+\newfontfamily\sbb{Roboto Medium}
+\setmonofont[Scale=MatchLowercase]{RobotoMono-Regular.otf}
+\newfontfamily\sll{Roboto Thin}
 
 \definecolor{darkred}{HTML}{b71c1c}
-\definecolor{darkgray}{HTML}{191919}
+\definecolor{darkgray}{HTML}{000000}
 
 \hypersetup{%
   colorlinks=true,% hyperlinks will be black
   urlcolor=darkred,
 }
+
+% Company names in job entries: same look whether or not they are links
+\colorlet{companycolor}{darkred}
+% labels inside the text (e.g. Thesis)
+\newcommand{\cvlabel}[1]{\textsc{#1}}
+\newcommand{\company}[1]{{\hypersetup{urlcolor=companycolor}\color{companycolor}\textbf{#1}}}
 
 \pagenumbering{arabic}
 \pagestyle{plain}
@@ -47,28 +72,45 @@
 %----------------------------------------------------------------------------------------
 
 
-{\fontsize{40}{50}\headfont\centerline{\addfontfeature{LetterSpace=-4.5}
-\jv{data.name}
-}}
-
+\begin{center}
+\jb{ if data.photo }
+% optional round photo: "photo" in the data is the image file
+\begin{minipage}[c]{4.5cm}
+    \begin{tikzpicture}
+    % soft drop shadow under the round photo
+    \path[blur shadow={shadow xshift=0pt, shadow yshift=-1.2pt, shadow blur radius=5pt,
+                       shadow blur steps=12, shadow opacity=22}] (0,0) circle (1.75cm);
+    \begin{scope}
+    \clip (0,0) circle (1.75cm);
+    \node at (0,0) {\includegraphics[width=3.5cm]{\jv{data.photo}}};
+    \end{scope}
+    \end{tikzpicture}
+\end{minipage}
+\hfill
+\jb{ endif }
+% next to the photo, or the full width without one
+\begin{minipage}[c]{\jb{ if data.photo }0.7\textwidth\jb{ else }\textwidth\jb{ endif }}
+    \rightskip=0pt plus 1fil\hyphenpenalty=10000 % ragged right: a long name wraps whole, never hyphenated
+    {\Large \addfontfeature{LetterSpace=7.5}CURRICULUM VITAE}
+    \\
+    \\
+    \vspace{0pt} % spacing between title and name
+    {\sll \fontsize{40}{50}\addfontfeature{LetterSpace=-3.5}
+    \jv{data.name}
+    }
+    \\
+    \vspace{0pt} % spacing between title and name
+    \\
+    \jb{ if data.website }\href{\jv{data.website}}{www} \quad \jb{ endif }\jb{ if data.github }\href{\jv{data.github}}{github} \quad \jb{ endif }\jv{data.email}\jb{ if data.address } \quad \mbox{\jv{data.address}}\jb{ endif }\jb{ if data.phone } \quad \mbox{\jv{data.phone}}\jb{ endif }
+\end{minipage}
+\end{center}
  % Your name at the top
 
 % If you don't want one of the addresses, simply remove all the text in the first or second \address{} bracket
 
-\address{ 
-\href{\jv{data.website}}{\jv{data.website[8:]}}\\ 
-\href{\jv{data.github}}{\jv{data.github[8:]}}\\
-\jv{data.email}\\ 
-} % Your address 2
-
-\address{
-\jv{data.address} \\
-\jv{data.age} years old\\
-\jv{data.phone}
-}
-
-
 %----------------------------------------------------------------------------------------
+
+\vspace{-30pt}
 
 \begin{resume}
 
@@ -82,109 +124,192 @@
 
 %A position in Personnel Administration utilizing skills in recruiting, training and compensation.\\ 
 
-%----------------------------------------------------------------------------------------
-%	EDUCATION SECTION
-%----------------------------------------------------------------------------------------
-
-\vspace{8pt}
-{\Large \section{\centerline{\addfontfeature{LetterSpace=7.5}EDUCATION}}}
-
-\vspace{10pt} % Gap between title and text
-
-\jb{ for edu in data.education }
-{\sl \jv{edu.school}} \hfill \jv{edu.period} \\ 
-{\sbb \jv{edu.title}}, \jv{edu.field} \\
-\jv{edu.subtitle} 
-\jb{ if edu.thesis} \\ 
-\jv{edu.thesis}
-\jb{ endif }
-
-\jb{ if edu.subjects }
-\begin{itemize}
-\jb{ for subj in edu.subjects}
-\item \jv{subj.name}. \jv{subj.ects} etcs.
-\jb{ endfor }
-\end{itemize}
-\jb{ endif }
-\jb{ endfor }
-
-
-%----------------------------------------------------------------------------------------
- 
-\vspace{0.2in} % Some whitespace between sections
 
 %----------------------------------------------------------------------------------------
 %	PROFESSIONAL EXPERIENCE SECTION
 %----------------------------------------------------------------------------------------
+\vspace{12pt} % Gap between title and text
 
-{\Large \section{\centerline{\addfontfeature{LetterSpace=8.5}PROFESSIONAL EXPERIENCE}}}
+\jb{ if data.intro }
+\jv{data.intro}
+\jb{ endif }
 
-\vspace{10pt} % Gap between title and text
+\needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=8.5}PROFESSIONAL EXPERIENCE}}}
+
+\vspace{12pt} % Gap between title and text
 
 \jb{ for experience in data.work }
 
-\normalsize{
-{\sl \jv{experience.place} } \hfill \jv{experience.period}\\
-{\sbb \jv{experience.position} } \hfill \jv{experience.field}}\vspace{4pt} \\
-\small{\textcolor{darkgray}{
-\jv{experience.description}
-}}
+\needspace{6\baselineskip}
+\par\noindent
+\normalsize
+{\sl \jv{experience.place} } \hfill \jv{experience.period}\par
+\vspace{-10pt}
+{\sbb \jv{experience.position} } \hfill \footnotesize{\jv{experience.field}}\par
+\vspace{-6pt}
+\begin{adjustwidth}{15pt}{15pt}
+\begingroup
+\small
+\color{darkgray}
+
+\jv{experience.description}\par\vspace{4pt}
+\vspace{-6pt}
+\jb{ if experience.skills }
+{\sbb \textsc{Skills}}: \jv{experience.skills}
+\jb{ endif }
+
+\endgroup
+\end{adjustwidth}
+
+\vspace{15pt}
 
 \jb{ endfor }
 
 
+\jb{ if data.publications }
+\needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=7.5}SELECTED PUBLICATIONS}}}
+\vspace{12pt}
+
+\jb{ for pub in data.publications }
+\begin{block}
+{\sbb\normalsize \href{\jv{pub.url}}{\jv{pub.title}}} \hfill {\footnotesize \jv{pub.venue}}\par
+\vspace{-8pt}
+\begin{adjustwidth}{15pt}{15pt}
+\small
+\jv{pub.abstract}\\
+\jv{pub.note}\par
+\end{adjustwidth}
+\end{block}
+\jb{ endfor }
+\jb{ endif }
+
+\vspace{8pt} % Gap between title and text
+
+\jb{ if data.languages }
+\needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=8}LANGUAGES}}}
+\vspace{4pt} % Gap between title and text
+
+\normalsize {
+
+\jb{ for l in data.languages }\jv{l.name} (\jv{l.level})\jb{ if not loop.last }, \jb{ else }.\jb{ endif }\jb{ endfor }
+
+}
+\jb{ endif }
+
 
 %----------------------------------------------------------------------------------------
+%	EDUCATION SECTION
+%----------------------------------------------------------------------------------------
 
-\vspace{0.2in} % Some whitespace between sections
+
+\jb{ if data.education }
+\needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=8}EDUCATION}}}
+
+\vspace{4pt} % Gap between title and text
+
+\jb{ for edu in data.education }
+\begin{block}
+
+\normalsize{
+
+{\sl \jv{edu.school}} \hfill \jv{edu.period} \\ 
+{\sbb \jv{edu.title}}\jb{ if edu.field}
+, \jv{edu.field} \jb{ endif}\vspace{5pt}}
+
+\footnotesize{
+\jb{ if edu.subtitle}
+\vspace{-15pt}\begin{adjustwidth}{15pt}{15pt}\jv{edu.subtitle} \end{adjustwidth}
+\jb{ endif }
+\jb{ if edu.thesis}
+\vspace{-15pt}\begin{adjustwidth}{15pt}{15pt}\jv{edu.thesis}\end{adjustwidth}
+\jb{ endif }}
+
+\end{block}
+\jb{ endfor }
+\jb{ endif }
+
+
+\jb{ if data.certifications }
+\needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=8}CERTIFICATIONS}}}
+
+\vspace{4pt} % Gap between title and text
+
+\jb{ for edu in data.certifications }
+\begin{block}
+
+\normalsize{
+
+{\sl \jv{edu.school}} \hfill \jv{edu.period} \\ 
+{\sbb \jv{edu.title}}\jb{ if edu.field}
+, \jv{edu.field} \jb{ endif}\vspace{5pt}}
+
+\footnotesize{
+\jb{ if edu.subtitle}
+\vspace{-15pt}\begin{adjustwidth}{15pt}{15pt}\jv{edu.subtitle} \end{adjustwidth}
+\jb{ endif }
+\jb{ if edu.thesis}
+\vspace{-15pt}\begin{adjustwidth}{15pt}{15pt}\jv{edu.thesis}\end{adjustwidth}
+\jb{ endif }}
+
+\end{block}
+\jb{ endfor }
+\jb{ endif }
+
+
+%----------------------------------------------------------------------------------------
+ 
+\vspace{0.1in} % Some whitespace between sections
+
+
+%----------------------------------------------------------------------------------------
 
 %----------------------------------------------------------------------------------------
 %	COMPUTER SKILLS SECTION
 %----------------------------------------------------------------------------------------
+\jb{ if data.open_source }
+\needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=7.5}OPEN SOURCE}}}
+\vspace{8pt}
 
-{\Large \section{\centerline{\addfontfeature{LetterSpace=7.5}PROJECTS}}}
-\vspace{10pt}
+\normalsize
 
-I've worked in a number of side projects in which I implemented full stack applications using a lot of different programming languages, frameworks and different technologies, everytime looking for another challenge. I worked alone, in a team, and lead open source projects raised or wanted by the community.
+\jb{ if data.github }
+A more complete list of contributions and involvements is available on my \href{\jv{data.github}}{GitHub profile}.
+\jb{ endif }
 
-The complete list is available on my \href{https://github.com/avivace}{GitHub page}.
 
-{\sbb \href{https://github.com/avivace/fuse}{fuse}} \hfill 
-Vue.js, Flask, Boostrap \\
-Restful, reactive and responsive file upload web service (similar to "We-Transfer") built ground up with Vue.js, Axios, Bootstrap-Vue, Webpack. Backend is in Flask and SQLite3.
+\jb{ for project in data.open_source }
 
-{\sbb \href{https://play.google.com/store/apps/details?id=avivace.daily_programmer}{dailyProgrammer} } \hfill 
-Javascript, Android \\
-An app for coders, developers or studends: daily coding challenges for learning, refreshing or just for fun.
-20K total downloads and 7K weekly users on Android Devices and more on the \href{https://dp.avivace.com/}{web version}.
-Reddit JSON API, MaterializeCSS, responsive design, web wrapper (with a javascript interface to use native functionalities) as Android app.
+\needspace{6\baselineskip}
+\normalsize{\sbb \jv{project.name}} \hfill\vspace{5pt}
+\jb{ if project.period }\jv{project.period}\jb{ else }\jv{project.tech}\jb{ endif } \\
+\vspace{-14pt}\begin{adjustwidth}{15pt}{15pt}\small{\jv{project.description}
+}\end{adjustwidth}
 
-{\sbb \href{https://gbhh.avivace.com}{Homebrew Hub}} \hfill 
-Node.js, Bootstrap \\ 
-A showcase/archive of homebrews, patches, hackroms for old consoles. Provides community submission, tagging and rating features.\
-Basically a CMS built ground up using Node.js, Express and Passport for the backend. Implemented my own authentication strategy, email verification system. Bootstrap 4 for the frontend. MongoDB and Mongoose ORM for the database.
+\jb{ endfor }
+\jb{ endif }
 
-{\sbb \href{https://github.com/avivace/rssnotifier}{RSS Notifier}} \hfill 
-Node.js \\ 
-Telegram bot for powerful RSS reading. Provides notification on queries-matching elements and supports multiple users.\ Built on Node.js, database is SQLite3.
 
-{\sbb \href{https://github.com/avivace/radiogit}{RadioGit}} \hfill 
-Node.js, Python \\ 
-Telegram bot to broadcast GitHub repository events and activities to private and group chats. Supports user and group preferences.\
-Built on Python with SQLite3 as database, the webhook listener is in Node.js.
+\jb{ if data.selected_projects }
+\needspace{6\baselineskip}{\Large \section{\centerline{\addfontfeature{LetterSpace=7.5}SELECTED PROJECTS}}}
+\vspace{12pt}
 
-{\sbb \href{https://github.com/avivace/ardumonitor}{Ardumonitor}} \hfill 
-Processing, JS \\ 
-Real time monitoring of a remote Linux machine with Arduino and a LCD display.
+\jb{ for project in data.selected_projects }
 
-\section{{\centerline{HOBBIES}}}
-\vspace{6pt}
-Old school hardware/software, photography, typography and electronics. 
+\begin{block}
+
+\normalsize{\sbb \jv{project.name}} \hfill\vspace{5pt}
+\jb{ if project.period }\jv{project.period}\jb{ else }\jv{project.tech}\jb{ endif } \\
+\vspace{-14pt}\begin{adjustwidth}{15pt}{15pt}\small{\jv{project.description}}\end{adjustwidth}
+
+\end{block}
+
+\jb{ endfor }
+\jb{ endif }
 
 \vspace*{\fill}
-
-{\footnotesize Monza, February 2019.\\
-An always updated version of this document is available at \href{https://avivace.com/cv.pdf}{avivace.com/cv.pdf}}
-
+% at the bottom of the last page: where to find the latest version (latest_url in the data)
+\jb{ if data.latest_url }
+{\footnotesize\noindent An updated version of this CV is available at \href{\jv{data.latest_url}}{\jv{data.latest_url.split('//')[-1]}}.\par}
+\jb{ endif }
 \end{resume} 
 \end{document}

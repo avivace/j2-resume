@@ -4,3 +4,8 @@
 *.pdf
 *.tuc
 cv_render.tex
+*.aux
+*.out
+resume.tex
+base-resume.tex
+data.json
