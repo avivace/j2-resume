@@ -1,0 +1,71 @@
+name: Publish the Docker image
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker/**"
+      - "j2tex.py"
+      - "res.cls"
+      - "template-*.tex"
+      - ".github/workflows/docker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: j2-resume:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Render the example data with the image
+        run: |
+          mkdir -p "$RUNNER_TEMP/cv"
+          cp sample.json "$RUNNER_TEMP/cv/"
+          for layout in timeline single plain; do
+            docker run --rm -v "$RUNNER_TEMP/cv:/cv" j2-resume:test sample.json "$layout"
+            test -s "$RUNNER_TEMP/cv/resume.pdf"
+            rm "$RUNNER_TEMP/cv/resume.pdf"
+          done
+      - name: Log in to the GitHub container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image tags and labels
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest
+            type=sha
+      - name: Push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
