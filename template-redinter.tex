@@ -179,8 +179,12 @@
 \vspace{-8pt}
 \begin{adjustwidth}{15pt}{15pt}
 \small
+\jb{ if pub.abstract and pub.note }
 \jv{pub.abstract}\\
 \jv{pub.note}\par
+\jb{ else }
+\jv{pub.abstract}\jv{pub.note}\par
+\jb{ endif }
 \end{adjustwidth}
 \end{block}
 \jb{ endfor }

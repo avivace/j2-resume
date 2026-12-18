@@ -48,19 +48,35 @@
 
  % Your name at the top
 
-% If you don't want one of the addresses, simply remove all the text in the first or second \address{} bracket
-
-\address{ 
-\href{\jv{data.website}}{\jv{data.website[8:]}}\\ 
-\href{\jv{data.github}}{\jv{data.github[8:]}}\\
-\jv{data.email}\\ 
-} % Your address 2
-
+% two blocks under the name, each with only the fields that are there: links and email on the left,
+% address, age and phone on the right (a block with nothing in it is left out)
+\jb{ if data.website or data.github or data.email }
 \address{
-\jv{data.address} \\
-\jv{data.age} years old\\
-\jv{data.phone}
+\jb{ if data.website }
+\href{\jv{data.website}}{\jv{data.website.split('//')[-1]}}\\
+\jb{ endif }
+\jb{ if data.github }
+\href{\jv{data.github}}{\jv{data.github.split('//')[-1]}}\\
+\jb{ endif }
+\jb{ if data.email }
+\jv{data.email}\\
+\jb{ endif }
 }
+\jb{ endif }
+
+\jb{ if data.address or data.age or data.phone }
+\address{
+\jb{ if data.address }
+\jv{data.address} \\
+\jb{ endif }
+\jb{ if data.age }
+\jv{data.age} years old\\
+\jb{ endif }
+\jb{ if data.phone }
+\jv{data.phone}
+\jb{ endif }
+}
+\jb{ endif }
 
 
 %----------------------------------------------------------------------------------------
@@ -81,6 +97,7 @@
 %	EDUCATION SECTION
 %----------------------------------------------------------------------------------------
 
+\jb{ if data.education }
 \vspace{8pt}
 {\Large \section{\centerline{EDUCATION}}}
 
@@ -104,6 +121,7 @@
 \end{itemize}
 \jb{ endif }
 \jb{ endfor }
+\jb{ endif }
 
 
 %----------------------------------------------------------------------------------------
@@ -114,6 +132,7 @@
 %	PROFESSIONAL EXPERIENCE SECTION
 %----------------------------------------------------------------------------------------
 
+\jb{ if data.work }
 {\Large \section{\centerline{PROFESSIONAL EXPERIENCE}}}
 
 \vspace{10pt} % Gap between title and text
@@ -126,11 +145,15 @@
 
 {\sl \jv{place(experience)} } \hfill \jv{experience.period}\\
 \textbf{ \jv{experience.position} } \hfill \jv{experience.field}\vspace{4pt} \\
-\textcolor{darkgray}{
+\jb{ if experience.description }
+% \leavevmode{\color...} is what \textcolor does, but its text can have paragraphs
+\leavevmode{\color{darkgray}
 \jv{experience.description}
 }
+\jb{ endif }
 
 \jb{ endfor }
+\jb{ endif }
 
 
 

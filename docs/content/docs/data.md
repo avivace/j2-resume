@@ -19,6 +19,8 @@ Your CV is a single JSON or YAML file, and it is the only thing you maintain. [`
 | `hobbies` | plain layout only |
 | `latest_url` | a note on the last page pointing to the latest version |
 
+Only `name` is required; a job also needs its `position` and `period`. Every other field and section is optional: each layout leaves out what isn't there.
+
 ## Text is LaTeX
 
 Text fields go into the document as they are, so they can use any LaTeX: links, emphasis, lists.
