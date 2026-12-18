@@ -76,36 +76,20 @@ code, pre, kbd {
     margin-top: 0.8em;
 }
 
-/* landing page feature cards: a thin border, nothing else */
+/* landing page features: plain paragraphs, one after the other */
 .features {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
     margin: 8px 0 40px;
 }
 
-@media (max-width: 640px) {
-    .features { grid-template-columns: 1fr; }
-}
-
-.feature {
-    padding: 20px 22px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-.feature h2 {
-    font-size: 1.05em !important;
-    font-weight: 500;
-    margin: 0 0 6px;
-    color: var(--primary);
-}
-
-.feature p {
-    margin: 0;
-    font-size: 0.92em;
-    line-height: 1.55;
+.features p {
+    margin: 0 0 0.8em;
+    line-height: 1.6;
     color: var(--secondary);
+}
+
+.features strong {
+    font-weight: 500;
+    color: var(--primary);
 }
 
 /* the intro no longer needs the theme's tall first-entry block */

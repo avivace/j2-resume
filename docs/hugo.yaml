@@ -22,24 +22,16 @@ params:
       of: keep the data in one JSON or YAML file and let the tool take care of
       everything else, rendering it into a [clean, professional PDF](https://avivace.com/cv.pdf).
 
-  # the cards under the landing page intro
+  # the features under the landing page preview, one short paragraph each
   features:
     - title: Only the data to maintain
-      text: >
-        One JSON or YAML file. Keep it in git, diff every change, branch it for
-        a role or a language: layout, typography and page breaks are handled for you.
+      text: One JSON or YAML file to keep in git, diff and branch for a role or a language.
     - title: A clean, professional look
-      text: >
-        Three LaTeX layouts render the same data, from a two-column timeline
-        to a plain single column, with careful typography and page breaks.
+      text: Multiple layouts for the same data, from a two-column timeline to a plain single column, all easy to adapt and extend.
     - title: Readable by ATS tools
-      text: >
-        Real, selectable text in embedded fonts, under standard section
-        headings and without hyphenation, so applicant tracking systems can parse it.
+      text: Real, selectable text under standard section headings, which applicant tracking systems can parse.
     - title: Easy for agents
-      text: >
-        One structured file with documented fields: people, scripts and AI agents
-        can add a job or tailor the skills without touching any LaTeX.
+      text: "No more making agents edit PDFs or .docx files: they work on one documented, machine-parsable file."
 
 menu:
   main:
