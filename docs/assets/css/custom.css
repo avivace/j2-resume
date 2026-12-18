@@ -256,25 +256,21 @@ code, pre, kbd {
     z-index: 2;
 }
 
+/* a plain arrow, centred in the gap between the two panes (columns 1fr and 1.1fr, 28px apart) */
 .showcase-arrow {
     position: absolute;
     top: 50%;
-    left: calc(100% / 2.1 * 1 - 4px);
-    width: 36px;
-    height: 36px;
+    left: calc((100% - 28px) / 2.1 + 14px);
     display: grid;
     place-items: center;
     transform: translate(-50%, -50%);
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: var(--theme);
-    color: var(--accent);
+    color: var(--secondary);
     z-index: 1;
 }
 
 .showcase-arrow svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
 }
 
 /* the quick start commands: centred, on the page background, Monokai colours
@@ -325,10 +321,6 @@ code, pre, kbd {
 .dark .quickstart .t-f { color: #fd971f; }
 .dark .quickstart .t-s { color: #e6db74; }
 .dark .quickstart .t-i { color: #66d9ef; }
-
-.dark .showcase-arrow {
-    color: #ef9a9a;
-}
 
 @media (max-width: 760px) {
     /* minmax(0, ...): the long YAML lines scroll instead of widening the page */
