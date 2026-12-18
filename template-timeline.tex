@@ -1,0 +1,434 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Long Professional Curriculum Vitae
+% LaTeX Template
+% Version 1.1 (9/12/12)
+% Original author:
+% Rensselaer Polytechnic Institute (http://www.rpi.edu/dept/arc/training/latex/resumes/)
+%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass{res} % Use the res.cls style, the font size can be changed to 11pt or 12pt here
+
+\usepackage{fontspec,kantlipsum}
+\usepackage{hyperref,xcolor}
+\usepackage{changepage}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{shadows.blur}
+\usepackage{needspace}
+\usepackage{etoolbox}
+
+% Never split a single bullet point across pages; breaks between bullets are fine.
+\AtBeginEnvironment{itemize}{\interlinepenalty=10000\relax}
+
+% Keep a short block (degree, certification, project) on one page.
+% samepage does not prevent breaks between paragraphs, a minipage does;
+% restore the document's \parskip, which minipage resets to 0.
+\newlength{\docparskip}
+\setlength{\docparskip}{\parskip}
+\newenvironment{block}
+  {\par\noindent\begin{minipage}[t]{\linewidth}\setlength{\parskip}{\docparskip}}
+  {\end{minipage}\par}
+
+%----------------------------------------------------------------------------------------
+%	TIMELINE
+%	Left column: dates (and field). A vertical line with a dot per entry.
+%	Right column: the entry itself.
+%----------------------------------------------------------------------------------------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\definecolor{timeline}{HTML}{D0D0D0}
+\definecolor{datecolor}{HTML}{000000}
+\newlength{\datecol}\setlength{\datecol}{2.5cm} % width of the dates column
+\newlength{\tlgap}\setlength{\tlgap}{12pt}      % space between the line and the text
+\def\tlstart{0pt}\def\tlend{-1pt}
+\tcbset{
+  % the two-column grid every entry sits on: dates on the left, text on the right
+  tlgrid/.style={
+    enhanced, frame hidden, interior hidden, arc=0pt, boxrule=0pt, boxsep=0pt,
+    left=\tlgap, right=0pt, top=0pt, bottom=14pt,
+    before skip=0pt, after skip=0pt,
+    enlarge left by=\datecol, width=\linewidth-\datecol,
+    % ragged right, no hyphenation (compounds like third-party may still break at their hyphen)
+    before upper={\setlength{\parskip}{\docparskip}\RaggedRight\hyphenpenalty=10000
+      \clubpenalty=10000\widowpenalty=10000\relax}, % no single line left alone at a page break
+    code={\def\tldateshift{0.5pt}},
+  },
+  % timeline entries: the grid plus the vertical line
+  tlbase/.style={tlgrid, bottom=18pt, % space between different employers/schools
+    code={\def\tlstart{0pt}\def\tlend{-1pt}\def\tlabove{tlline}\def\tlbelow{tlline}\let\tlmark\tlmainmark},
+    overlay middle and last={
+      \draw[\tlbelow] (frame.north west) -- ([yshift=\tlend]frame.south west);
+    },
+  },
+  % first entry of a section: the line starts at the dot
+  tlfirst/.style={code={\def\tlstart{-4pt}}},
+  % last entry of a section: the line stops with the text
+  tllast/.style={code={\def\tlend{14pt}}, bottom=14pt},
+  % entries whose first line is \tlhead-sized: lower the dates onto its baseline
+  tljob/.style={code={\def\tldateshift{-0.6pt}}},
+  % consecutive entries at the same employer/school: set closer together,
+  % and the later ones get \tlsubmark (a small grey dot) instead of the red one
+  tljoinprev/.style={code={\def\tlabove{tljoin}\let\tlmark\tlsubmark}},
+  tljoinnext/.style={code={\def\tlbelow{tljoin}}, bottom=4pt}, % closer to the next role there
+}
+\tikzset{
+  tlline/.style={timeline, line width=0.8pt},
+  tljoin/.style={tlline}, % groups use the normal line: their spacing and dots set them apart
+}
+% the mark on the line at each entry (drawn in the box overlay, where frame is the box)
+\newcommand{\tlmainmark}{\fill[darkred] ([yshift=-4pt]frame.north west) circle (2.5pt);}
+\newcommand{\tlsubmark}{\fill[black!40] ([yshift=-4pt]frame.north west) circle (2.1pt);}
+% Dates column. \tldates{start}{end}: end is empty for a single date,
+% "present" for an ongoing one.
+\newcommand{\tldates}[2]{#1\ifx\relax#2\relax\else\ \textendash\\#2\fi}
+\tikzset{tldate/.style={anchor=north east, inner sep=0pt, text width=\datecol-\tlgap,
+  align=left, font=\normalsize\sbb\addfontfeature{Numbers=Monospaced}, text=datecolor}}
+
+% \begin{tlentry}[options]{dates} ... \end{tlentry}
+\newtcolorbox{tlentry}[2][]{tlbase,
+  overlay unbroken and first={
+    \draw[\tlabove] ([yshift=\tlstart]frame.north west) -- ([yshift=-4pt]frame.north west);
+    \draw[\tlbelow] ([yshift=-4pt]frame.north west) -- ([yshift=\tlend]frame.south west);
+    \tlmark
+    \node[tldate] at ([xshift=-\tlgap, yshift=\tldateshift]frame.north west) {#2};
+  },
+  #1}
+% \begin{gridentry}[options]{left column} ... \end{gridentry}: the same grid, no line or dot
+\newtcolorbox{gridentry}[2][]{tlgrid,
+  overlay unbroken and first={
+    \node[tldate] at ([xshift=-\tlgap, yshift=\tldateshift]frame.north west) {#2};
+  },
+  #1}
+
+\setmainfont[
+ BoldFont={Roboto Medium}, 
+ ]{Roboto}
+
+\newfontfamily\sbb{Roboto Medium}
+\setmonofont[Scale=MatchLowercase]{RobotoMono-Regular.otf}
+
+%----------------------------------------------------------------------------------------
+%	TYPOGRAPHY
+%----------------------------------------------------------------------------------------
+\usepackage[protrusion=true,expansion=false]{microtype} % optically straight margins
+\frenchspacing                    % no extra space after full stops (e.g. after Inc. or Ltd.)
+\usepackage{ragged2e}             % ragged right (\RaggedRight) inside entries
+% no hyphenation, so let lines end anywhere: avoids lines sticking into the margin
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\linespread{1.09}                 % a little more space between lines
+\hyphenation{JavaScript TypeScript GitHub GitLab PostgreSQL
+  WebAssembly}                    % never break these names (add your own)
+% bullets: small, in the accent colour, flush with the paragraph text
+\renewcommand{\labelitemi}{\textcolor{darkred}{\textbullet}}
+\setlength{\leftmargini}{1.1em}
+% list spacing inside job descriptions (\small would otherwise bring its own)
+\makeatletter
+\newcommand{\tllists}{%
+  \def\@listi{\leftmargin\leftmargini\topsep 4pt\partopsep 0pt\parsep 1pt\itemsep 2pt}%
+  \let\@listI\@listi\@listi}
+\makeatother
+% small letter-spaced capitals used for labels (field, skills)
+% body text of every entry
+\newcommand{\tlbody}{\normalsize\tllists\color{darkgray}\setlength{\parskip}{0pt}}
+% labels inside the text (e.g. Thesis), in the label style
+\newcommand{\cvlabel}[1]{{\labelcaps\MakeUppercase{#1}}}
+% section titles: aligned with the text column, not centred on the page
+\newcommand{\tlsection}[1]{%
+  \par\addvspace{18pt}\needspace{12\baselineskip}%
+  {\noindent\hspace*{\dimexpr\datecol+\tlgap\relax}\Large\addfontfeature{LetterSpace=8}#1\par}%
+  \nopagebreak\vspace{14pt}\nopagebreak}
+% language level meter: #1 of 6 dots filled (A1 ... C2), like the timeline dots
+\newcommand{\langdots}[1]{\tikz[baseline=-0.55ex]{\foreach \i in {1,...,6}{%
+  \ifnum\i>#1\relax\fill[timeline] (\i*7.5pt,0) circle (2.3pt);\else\fill[darkred] (\i*7.5pt,0) circle (2.3pt);\fi}}}
+% company and job title: a step above the body text
+\newcommand{\tlhead}{\fontsize{11.5}{14}\selectfont}
+\newcommand{\labelcaps}{\scriptsize\sbb\addfontfeature{LetterSpace=5}}
+\newfontfamily\sll{Roboto Thin}
+
+\definecolor{darkred}{HTML}{b71c1c}
+\definecolor{darkgray}{HTML}{000000} % body text: full black (only the field label is grey)
+
+\hypersetup{%
+  colorlinks=true,% hyperlinks will be black
+  urlcolor=darkred,
+}
+
+% Company names in job entries: same look whether or not they are links
+\colorlet{companycolor}{darkred}
+\newcommand{\company}[1]{{\hypersetup{urlcolor=companycolor}\color{companycolor}\textbf{#1}}}
+
+\pagenumbering{arabic}
+\pagestyle{plain}
+
+%\usepackage{helvet} % Default font is the helvetica postscript font
+%\usepackage{newcent} % To change the default font to the new century schoolbook postscript font uncomment this line and comment the one above
+
+\newsectionwidth{0pt} % Stops section indenting
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	YOUR NAME AND ADDRESS(ES) SECTION
+%----------------------------------------------------------------------------------------
+
+
+\begin{center}
+\jb{ if data.photo }
+% optional round photo: "photo" in the data is the image file
+\begin{minipage}[c]{4.5cm}
+    \begin{tikzpicture}
+    % soft drop shadow under the round photo
+    \path[blur shadow={shadow xshift=0pt, shadow yshift=-1.2pt, shadow blur radius=5pt,
+                       shadow blur steps=12, shadow opacity=22}] (0,0) circle (1.75cm);
+    \begin{scope}
+    \clip (0,0) circle (1.75cm);
+    \node at (0,0) {\includegraphics[width=3.5cm]{\jv{data.photo}}};
+    \end{scope}
+    \end{tikzpicture}
+\end{minipage}
+\hfill
+\jb{ endif }
+% next to the photo, or the full width without one
+\begin{minipage}[c]{\jb{ if data.photo }0.7\textwidth\jb{ else }\textwidth\jb{ endif }}
+    \rightskip=0pt plus 1fil\hyphenpenalty=10000 % ragged right: a long name wraps whole, never hyphenated
+    {\Large \addfontfeature{LetterSpace=7.5}CURRICULUM VITAE}
+    \\
+    \\
+    \vspace{0pt} % spacing between title and name
+    {\sll \fontsize{40}{50}\addfontfeature{LetterSpace=-3.5}
+    \jv{data.name}
+    }
+    \\
+    \vspace{0pt} % spacing between title and name
+    \\
+    \jb{ if data.website }\href{\jv{data.website}}{www} \quad \jb{ endif }\jb{ if data.github }\href{\jv{data.github}}{github} \quad \jb{ endif }\jv{data.email}\jb{ if data.address } \quad \mbox{\jv{data.address}}\jb{ endif }\jb{ if data.phone } \quad \mbox{\jv{data.phone}}\jb{ endif }
+\end{minipage}
+\end{center}
+ % Your name at the top
+
+% If you don't want one of the addresses, simply remove all the text in the first or second \address{} bracket
+
+%----------------------------------------------------------------------------------------
+
+\vspace{-30pt}
+
+\begin{resume}
+
+%----------------------------------------------------------------------------------------
+%	OBJECTIVE SECTION
+%----------------------------------------------------------------------------------------
+
+%\section{\centerline{OBJECTIVE}}
+
+%\vspace{8pt} % Gap between title and text
+
+%A position in Personnel Administration utilizing skills in recruiting, training and compensation.\\ 
+
+
+%----------------------------------------------------------------------------------------
+%	PROFESSIONAL EXPERIENCE SECTION
+%----------------------------------------------------------------------------------------
+\vspace{12pt} % Gap between title and text
+
+\jb{ if data.intro }
+{\RaggedRight\hyphenpenalty=10000
+\jv{data.intro}\par}
+\jb{ endif }
+
+\tlsection{PROFESSIONAL EXPERIENCE}
+
+\jb{ for experience in data.work }
+\jb{ set d = experience.period.split('--') }
+\jb{ set joinprev = loop.previtem is defined and loop.previtem.place == experience.place }
+\jb{ set joinnext = loop.nextitem is defined and loop.nextitem.place == experience.place }
+
+\needspace{8\baselineskip}
+\begin{tlentry}[breakable, tljob\jb{ if loop.first }, tlfirst\jb{ endif }\jb{ if loop.last }, tllast\jb{ endif }\jb{ if joinprev }, tljoinprev\jb{ endif }\jb{ if joinnext }, tljoinnext\jb{ endif }]{\tldates{\jv{d[0]|trim}}{\jb{ if d|length > 1 }\jb{ if d[1]|trim }\jv{d[1]|trim}\jb{ else }present\jb{ endif }\jb{ endif }}}
+\normalsize
+\jb{ if joinprev }
+% same employer as the entry above: no company line, field next to the position
+{\tlhead\sbb \jv{experience.position}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{experience.field}}}\par\nopagebreak
+\jb{ else }
+{\tlhead\sl \jv{experience.place}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{experience.field}}}\par\nopagebreak
+\vspace{-10pt}
+{\tlhead\sbb \jv{experience.position}}\par\nopagebreak
+\jb{ endif }
+\begingroup
+\normalsize\tllists
+\color{darkgray}
+\setlength{\parskip}{0pt}% spacing below is explicit
+\vspace{5pt}
+\jv{experience.description}\par
+\jb{ if experience.skills }
+\addvspace{7pt}% same gap whether or not the description ends with a list
+{\interlinepenalty=10000 % the skills line is never split across pages
+\leavevmode% start the line first: a colour set before it can be left behind at a page break
+{\labelcaps\color{darkred}SKILLS}\enspace{}\jv{experience.skills}\par}
+\jb{ endif }
+
+\endgroup
+\end{tlentry}
+
+\jb{ endfor }
+
+\vspace{15pt}
+
+
+\jb{ if data.publications }
+\tlsection{SELECTED PUBLICATIONS}
+
+\jb{ for pub in data.publications }
+\begin{tlentry}[tljob\jb{ if loop.first }, tlfirst\jb{ endif }\jb{ if loop.last }, tllast\jb{ endif }]{\tldates{\jv{pub.year}}{}}
+{\tlhead\sbb \href{\jv{pub.url}}{\jv{pub.title}}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{pub.venue}}}\par\nopagebreak
+\begingroup
+\normalsize\color{darkgray}
+\setlength{\parskip}{0pt}
+\vspace{5pt}
+\jv{pub.abstract}\par
+\vspace{5pt}
+\jv{pub.note}\par
+\endgroup
+\end{tlentry}
+\jb{ endfor }
+\jb{ endif }
+
+\vspace{8pt} % Gap between title and text
+
+\jb{ if data.languages }
+\tlsection{LANGUAGES}
+
+\begin{gridentry}{}
+\tlbody
+% name, meter, CEFR level (native counts as C2 on the meter)
+\begin{tabular}{@{}l@{\hspace{14pt}}l@{\hspace{12pt}}l@{}}
+\jb{ for l in data.languages }
+{\sbb \jv{l.name}} & \langdots{\jv{6 if l.level == 'native' else ['A1','A2','B1','B2','C1','C2'].index(l.level) + 1}} & {\labelcaps\color{gray}\MakeUppercase{\jv{l.level}}}\jb{ if not loop.last }\\[2pt]\jb{ endif }
+\jb{ endfor }
+\end{tabular}\par
+\end{gridentry}
+\jb{ endif }
+
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION SECTION
+%----------------------------------------------------------------------------------------
+
+
+\jb{ if data.education }
+\tlsection{EDUCATION}
+
+\jb{ for edu in data.education }
+\jb{ set d = (edu.period or '').split('--') }
+\jb{ set joinprev = loop.previtem is defined and loop.previtem.school == edu.school }
+\jb{ set joinnext = loop.nextitem is defined and loop.nextitem.school == edu.school }
+\needspace{6\baselineskip}
+\begin{tlentry}[tljob\jb{ if loop.first }, tlfirst\jb{ endif }\jb{ if loop.last }, tllast\jb{ endif }\jb{ if joinprev }, tljoinprev\jb{ endif }\jb{ if joinnext }, tljoinnext\jb{ endif }]{\tldates{\jv{d[-1]|trim}}{}}
+\normalsize
+\jb{ if not joinprev }
+{\tlhead\sl \jv{edu.school}}\par\nopagebreak
+\vspace{-10pt}
+\jb{ endif }
+{\tlhead{\sbb \jv{edu.title}}\jb{ if edu.field }, \jv{edu.field}\jb{ endif }}\par\nopagebreak
+\begingroup\tlbody
+\jb{ if edu.subtitle }
+\vspace{5pt}\jv{edu.subtitle}\par
+\jb{ endif }
+\jb{ if edu.thesis }
+\vspace{3pt}\jv{edu.thesis}\par
+\jb{ endif }
+\endgroup
+\end{tlentry}
+\jb{ endfor }
+\jb{ endif }
+
+
+\jb{ if data.certifications }
+\tlsection{CERTIFICATIONS}
+
+\jb{ for edu in data.certifications }
+\jb{ set d = (edu.period or '').split('--') }
+\jb{ set joinprev = loop.previtem is defined and loop.previtem.school == edu.school }
+\jb{ set joinnext = loop.nextitem is defined and loop.nextitem.school == edu.school }
+\needspace{6\baselineskip}
+\begin{tlentry}[tljob\jb{ if loop.first }, tlfirst\jb{ endif }\jb{ if loop.last }, tllast\jb{ endif }\jb{ if joinprev }, tljoinprev\jb{ endif }\jb{ if joinnext }, tljoinnext\jb{ endif }]{\tldates{\jv{d[-1]|trim}}{}}
+\normalsize
+\jb{ if not joinprev }
+{\tlhead\sl \jv{edu.school}}\par\nopagebreak
+\vspace{-10pt}
+\jb{ endif }
+{\tlhead{\sbb \jv{edu.title}}\jb{ if edu.field }, \jv{edu.field}\jb{ endif }}\par\nopagebreak
+\begingroup\tlbody
+\jb{ if edu.subtitle }
+\vspace{5pt}\jv{edu.subtitle}\par
+\jb{ endif }
+\jb{ if edu.thesis }
+\vspace{3pt}\jv{edu.thesis}\par
+\jb{ endif }
+\endgroup
+\end{tlentry}
+\jb{ endfor }
+\jb{ endif }
+
+
+%----------------------------------------------------------------------------------------
+ 
+\vspace{0.1in} % Some whitespace between sections
+
+
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	COMPUTER SKILLS SECTION
+%----------------------------------------------------------------------------------------
+\jb{ if data.open_source }
+\tlsection{OPEN SOURCE}
+
+\jb{ if data.github }
+\begin{gridentry}{}
+\tlbody
+A more complete list of contributions and involvements is available on my \href{\jv{data.github}}{GitHub profile}.\par
+\end{gridentry}
+\jb{ endif }
+
+\jb{ for project in data.open_source }
+\jb{ set d = (project.period or '').split('--') }
+\needspace{8\baselineskip}
+\begin{gridentry}[breakable, tljob]{\jb{ if project.period }\tldates{\jv{d[0]|trim}}{\jv{d[1]|trim}}\jb{ endif }}
+{\tlhead\sbb \jv{project.name}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{project.tech}}}\par\nopagebreak
+\begingroup\tlbody
+\vspace{5pt}
+\jv{project.description}\par
+\endgroup
+\end{gridentry}
+\jb{ endfor }
+\jb{ endif }
+
+
+\jb{ if data.selected_projects }
+\tlsection{SELECTED PROJECTS}
+
+\jb{ for project in data.selected_projects }
+\needspace{6\baselineskip}
+\begin{gridentry}[tljob]{}
+{\tlhead\sbb \jv{project.name}} \hfill {\labelcaps\color{gray}\MakeUppercase{\jv{project.tech}}}\par\nopagebreak
+\begingroup\tlbody
+\vspace{5pt}
+\jv{project.description}\par
+\endgroup
+\end{gridentry}
+\jb{ endfor }
+\jb{ endif }
+
+\vspace*{\fill}
+% at the bottom of the last page: where to find the latest version (latest_url in the data)
+\jb{ if data.latest_url }
+{\footnotesize\noindent\hspace*{\dimexpr\datecol+\tlgap\relax}An updated version of this CV is available at \href{\jv{data.latest_url}}{\jv{data.latest_url.split('//')[-1]}}.\par}
+\jb{ endif }
+\end{resume} 
+\end{document}

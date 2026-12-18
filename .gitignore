@@ -7,5 +7,6 @@ cv_render.tex
 *.aux
 *.out
 resume.tex
+resume-timeline.tex
 base-resume.tex
 data.json
