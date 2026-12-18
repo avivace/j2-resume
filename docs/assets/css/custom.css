@@ -38,7 +38,12 @@ code, pre, kbd {
     box-shadow: 0 1px 0 #ef9a9a;
 }
 
-/* landing page intro: space between its paragraphs, links in the accent colour */
+/* landing page intro: body size like the features under it (the theme sets 16px),
+   space between its paragraphs, links in the accent colour */
+.home-info .entry-content {
+    font-size: inherit;
+}
+
 .home-info .entry-content p + p {
     margin-top: 0.8em;
 }

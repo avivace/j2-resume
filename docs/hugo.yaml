@@ -18,9 +18,9 @@ params:
   ShowToc: false
   homeInfoParams:
     Content: |
-      Simple to maintain, to version and to create variants of: keep your CV in
-      one JSON or YAML file and let the templates take care of everything else,
-      rendering it into a [clean, professional PDF](https://avivace.com/cv.pdf).
+      J2-résumé makes your CV simple to maintain, to version and to create variants
+      of: keep the data in one JSON or YAML file and let the tool take care of
+      everything else, rendering it into a [clean, professional PDF](https://avivace.com/cv.pdf).
 
   # the cards under the landing page intro
   features:
