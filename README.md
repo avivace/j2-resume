@@ -6,9 +6,120 @@
 
 If you want to take a look at a potential final result, [my CV](http://avivace.com/cv.pdf) is built using this tool.
 
+## Why
+
+- **You maintain only the data.** Your CV is one JSON (or YAML) file. J2-résumé takes care of everything else: layout, typography, page breaks.
+- **A clean, professional look**, in three layouts that render the same data.
+- **Readable by ATS tools.** Every word is real, selectable text in embedded Unicode fonts, under standard section headings, with no hyphenation and each entry's dates right before it in the text order. For the strictest applicant tracking systems, use the single-column layout.
+- **Easy for agents and scripts.** A single structured file with a documented set of fields: an AI agent or a script can add a job, reorder entries or tailor the skills for an application without touching any LaTeX.
+
+## Layouts
+
+Three templates render the same data:
+
+| Layout | Template | Build |
+|---|---|---|
+| Timeline: two columns, dates on a timeline | `template-timeline.tex` | `make timeline` |
+| Single column | `template-redinter.tex` | `make pdf` |
+| Plain (pdfLaTeX) | `template-nonfancy.tex` | `make base-pdf` |
+
+Every target reads `data.json`, or any file given with `DATA=` (a `.yaml` or `.yml` file is read as YAML). `data.json` and `data.yaml` are ignored by git, so your own data stays local. To try a layout with the example data:
+
+```bash
+make timeline DATA=sample.json
+```
+
+<img src=".meta/timeline_sample.png" alt="timeline layout preview">
+
+What the timeline layout does with the data:
+
+- consecutive roles at the same `place` (or degrees at the same `school`) are grouped: the place is printed once, the roles sit closer together and the later ones get a smaller grey dot;
+- `period` is split on `--` into the two dates of the left column; an empty end date prints *present*; education and certifications show only the last date;
+- each section (publications, languages, education, certifications, open source, projects) and each optional field (`photo`, `intro`, `skills`, `latest_url`, ...) appears only if it is in the data;
+- page breaks never split a bullet point, a skills line or an entry's header from its text.
+
+### Data fields
+
+`sample.json` uses every field the templates know about. The same fields work in YAML, where LaTeX needs no extra escaping:
+
+```yaml
+work:
+  - position: API Developer
+    place: \company{Arcadia City Administration}, Gallifrey
+    period: 01/2453 --
+    description: |
+      Public APIs for the Law of Gallifrey.
+      \begin{itemize}
+      \item Psychic paper authentication.
+      \end{itemize}
+```
+
+| Field | Used for |
+|---|---|
+| `name`, `email`, `website`, `github`, `address`, `phone` | header; `github` also links the open source section |
+| `photo` | optional image file, shown round next to the name |
+| `intro` | paragraph under the header |
+| `work[]`: `position`, `place`, `field`, `period`, `description`, `skills` | professional experience; `field` is the small label on the right |
+| `publications[]`: `title`, `url`, `venue`, `year`, `abstract`, `note` | selected publications |
+| `languages[]`: `name`, `level` | `level` is a CEFR level (`A1` ... `C2`) or `native`; the timeline shows it as dots |
+| `education[]`, `certifications[]`: `school`, `title`, `field`, `period`, `subtitle`, `thesis` | education and certifications |
+| `open_source[]`, `selected_projects[]`: `name`, `tech`, `period`, `description` | projects; `period` is optional |
+| `hobbies` | plain layout only |
+| `latest_url` | a note on the last page pointing to the latest version |
+
+Text fields are LaTeX, so they can contain `\href`, `\textbf`, lists and so on. Two macros are available in every template:
+
+- `\company{...}` for company names in `place`, styled the same whether or not they are links;
+- `\cvlabel{...}` for small labels inside the text, e.g. `\cvlabel{Thesis}: ...`.
+
 ## Architecture
 
-![Architecture](.meta/flow.svg)
+```mermaid
+flowchart TB
+    subgraph source["Data source"]
+        schema["Résumé JSON Schema"]
+        data[("Résumé JSON data")]
+        editor["JSON editor"]
+    end
+    schema -. validates .- data
+    editor -- visually editable --> data
+
+    subgraph prep["Preprocessing and template rendering"]
+        tex_tpl[/"TeX/J2 templates<br>timeline, single column, plain"/]
+        pandoc_tex["pandoc<br>escape/preprocess markdown to tex"]
+        tex_render["Jinja2 render<br>(TeX env)"]
+        pandoc_html["pandoc<br>escape/preprocess markdown to html"]
+        vue[/"VueJS template component"/]
+        bulma["bulma CSS framework"]
+        md_tpl[/"markdown/J2 template"/]
+        md_render["Jinja2 render<br>(MD env)"]
+    end
+
+    subgraph render["Rendering"]
+        xelatex["XeLaTeX<br>(pdfLaTeX for the plain layout)"]
+        webpack["webpack build"]
+        pandoc_out["pandoc"]
+    end
+
+    data -- local or API access --> pandoc_tex
+    data --> pandoc_html
+    data --> md_render
+
+    tex_tpl --> tex_render
+    pandoc_tex --> tex_render
+    tex_render --> xelatex
+    xelatex --> pdf(["LaTeX PDF render"])
+
+    pandoc_html --> vue
+    vue --> webpack
+    bulma --> webpack
+    webpack --> web(["Web responsive page"])
+
+    md_tpl --> md_render
+    md_render --> pandoc_out
+    pandoc_out --> docx(["Office Word docx"])
+    pandoc_out --> html(["plain HTML5"])
+```
 
 
 ## Goals
@@ -139,21 +250,30 @@ Email: {{ email }}
 On Debian:
 
 ```bash
-sudo apt install texlive-base pandoc python3 texlive-xetex fonts-roboto
+sudo apt install texlive-base pandoc python3 python3-jinja2 python3-yaml texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-extra fonts-roboto
 ```
 
 On Fedora:
 
 ```bash
 sudo dnf install texlive-collection-fontsrecommended texlive-xetex texlive-latex texlive-collection-latexextra texlive-titlesec 'tex(datetime.sty)' 'tex(eu1enc.def)' 'tex(polyglossia.sty)'
-sudo dnf install google-roboto-fonts.noarch
+sudo dnf install google-roboto-fonts.noarch texlive-roboto 'tex(tcolorbox.sty)' 'tex(needspace.sty)' 'tex(ragged2e.sty)' 'tex(changepage.sty)' 'tex(pgf-blur.sty)'
 ```
+
+The single-column and timeline layouts use Roboto (Regular, Medium, Thin) and Roboto Mono. PyYAML (`python3-yaml`, `python3-pyyaml` on Fedora) is only needed for YAML data.
 
 ### LaTeX workflow
 
 ```bash
-python j2tex.py
-xelatex resume.tex
+cp sample.json data.json   # then edit data.json
+make timeline              # or: make pdf, make base-pdf
+```
+
+which runs, for example:
+
+```bash
+python3 j2tex.py -i data.json -t template-timeline.tex -o resume-timeline.tex
+xelatex resume-timeline.tex
 ```
 
 ## TODO
