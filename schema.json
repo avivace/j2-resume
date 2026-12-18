@@ -1,0 +1,226 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/avivace/j2-resume/master/schema.json",
+    "title": "J2-résumé CV data",
+    "description": "A CV for the J2-résumé templates, as JSON or YAML. Text fields go into the document as LaTeX: they can use \\href, \\textbf, lists and the \\cvlabel macro. Fields a layout does not use are ignored by it.",
+    "type": "object",
+    "required": ["name"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "description": "The schema this file follows, for editors.",
+            "type": "string"
+        },
+        "name": {
+            "description": "Your full name, the title of the CV.",
+            "type": "string"
+        },
+        "email": {
+            "type": "string"
+        },
+        "website": {
+            "description": "A full URL, e.g. https://example.com.",
+            "type": "string"
+        },
+        "github": {
+            "description": "Your GitHub profile URL, e.g. https://github.com/you; it also links the open source section.",
+            "type": "string"
+        },
+        "address": {
+            "description": "Where you live, e.g. Wien, Austria.",
+            "type": "string"
+        },
+        "phone": {
+            "type": "string"
+        },
+        "age": {
+            "description": "Plain layout only.",
+            "type": ["string", "integer"]
+        },
+        "photo": {
+            "description": "An image file next to the data file, shown round next to the name (timeline and single column layouts).",
+            "type": "string"
+        },
+        "intro": {
+            "description": "A paragraph under the header (LaTeX).",
+            "type": "string"
+        },
+        "work": {
+            "description": "Professional experience, most recent first.",
+            "type": "array",
+            "items": { "$ref": "#/$defs/job" }
+        },
+        "publications": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/publication" }
+        },
+        "languages": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/language" }
+        },
+        "education": {
+            "description": "Most recent first.",
+            "type": "array",
+            "items": { "$ref": "#/$defs/education" }
+        },
+        "certifications": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/education" }
+        },
+        "open_source": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/project" }
+        },
+        "selected_projects": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/project" }
+        },
+        "hobbies": {
+            "description": "Plain layout only (LaTeX).",
+            "type": "string"
+        },
+        "latest_url": {
+            "description": "Where the latest version of the CV lives; a note on the last page points to it.",
+            "type": "string"
+        }
+    },
+    "$defs": {
+        "period": {
+            "description": "Start and end, separated by --, e.g. 01/2453 -- 12/2455; leave the end empty for an ongoing one (01/2453 --), or give a single date (2450).",
+            "type": "string"
+        },
+        "job": {
+            "type": "object",
+            "required": ["position", "period"],
+            "additionalProperties": false,
+            "properties": {
+                "position": {
+                    "description": "Your job title.",
+                    "type": "string"
+                },
+                "company": {
+                    "description": "The employer, printed in the company style.",
+                    "type": "string"
+                },
+                "url": {
+                    "description": "The employer's website: it links the company name.",
+                    "type": "string"
+                },
+                "location": {
+                    "description": "Where the job is, printed after the company, e.g. Wien, Austria or Remote.",
+                    "type": "string"
+                },
+                "place": {
+                    "description": "Older single field for company and location, printed as it is (LaTeX), e.g. \\company{Acme}, Wien. Used only when company is not set: prefer company, url and location.",
+                    "type": "string",
+                    "deprecated": true
+                },
+                "field": {
+                    "description": "The small label on the right, e.g. Public sector, Research.",
+                    "type": "string"
+                },
+                "period": { "$ref": "#/$defs/period" },
+                "description": {
+                    "description": "What you did (LaTeX: paragraphs, itemize lists).",
+                    "type": "string"
+                },
+                "skills": {
+                    "description": "A comma-separated list, shown after a SKILLS label.",
+                    "type": "string"
+                }
+            }
+        },
+        "publication": {
+            "type": "object",
+            "required": ["title"],
+            "additionalProperties": false,
+            "properties": {
+                "title": { "type": "string" },
+                "url": {
+                    "description": "Links the title.",
+                    "type": "string"
+                },
+                "venue": {
+                    "description": "Journal or conference, the small label on the right.",
+                    "type": "string"
+                },
+                "year": { "type": ["string", "integer"] },
+                "abstract": { "type": "string" },
+                "note": {
+                    "description": "A line under the abstract, e.g. a link to a talk (LaTeX).",
+                    "type": "string"
+                }
+            }
+        },
+        "language": {
+            "type": "object",
+            "required": ["name", "level"],
+            "additionalProperties": false,
+            "properties": {
+                "name": { "type": "string" },
+                "level": {
+                    "description": "A CEFR level, or native; the timeline layout shows it as dots.",
+                    "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "native"]
+                }
+            }
+        },
+        "education": {
+            "description": "A degree or a certification.",
+            "type": "object",
+            "required": ["title", "school"],
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "description": "The degree or certificate, e.g. Master of Science.",
+                    "type": "string"
+                },
+                "field": {
+                    "description": "Printed after the title, e.g. Computational Science and Engineering.",
+                    "type": "string"
+                },
+                "school": {
+                    "description": "The school or issuer; consecutive entries with the same school are grouped in the timeline layout.",
+                    "type": "string"
+                },
+                "period": { "$ref": "#/$defs/period" },
+                "subtitle": {
+                    "description": "A line under the title (LaTeX).",
+                    "type": "string"
+                },
+                "thesis": {
+                    "description": "A line for the thesis (LaTeX), e.g. \\cvlabel{Thesis}: Its title.",
+                    "type": "string"
+                },
+                "subjects": {
+                    "description": "Plain layout only: courses and their credits.",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "name": { "type": "string" },
+                            "ects": { "type": ["string", "integer", "number"] }
+                        }
+                    }
+                }
+            }
+        },
+        "project": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "description": "The project name (LaTeX: use \\href to link it).",
+                    "type": "string"
+                },
+                "tech": {
+                    "description": "Technologies, the small label on the right.",
+                    "type": "string"
+                },
+                "period": { "$ref": "#/$defs/period" },
+                "description": { "type": "string" }
+            }
+        }
+    }
+}

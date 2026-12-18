@@ -40,7 +40,7 @@ What the timeline layout does with the data:
 
 ### Data fields
 
-`sample.json` uses every field the templates know about. The same fields work in YAML, where LaTeX needs no extra escaping:
+`sample.json` uses every field the templates know about, and [`schema.json`](schema.json) describes them all as a JSON Schema, for editors, agents and checks (`uvx check-jsonschema --schemafile schema.json data.yaml`). The same fields work in YAML, where LaTeX needs no extra escaping:
 
 ```yaml
 work:
@@ -130,7 +130,7 @@ flowchart TB
 
 - Logically and practically separate templates/tools and data source;
 - Have an agnostic data source (JSON) and edit ONLY that when updating the informations (API access to a remote endpoint exposing a compliant JSON is trivially implementable, too);
-- Have data source compliant and validated against a formal specification or schema (use JSON schema and possibly the JSON-Resume specification?). Templates must respect this schema too;
+- Have data source compliant and validated against a formal specification or schema ([`schema.json`](schema.json), a JSON Schema; possibly the JSON-Resume specification too). Templates must respect this schema too;
 - Allow a sane versioning of both the data source and templates, separately;
 - Easily update and version the data source using a text editor or a (visual) JSON editor;
 - Keep the hybrid Jinja2 templates clean and similar to their plain format versions (that's why a LuaLaTeX solution was scraped).
@@ -283,7 +283,7 @@ xelatex resume-timeline.tex
 
 ## TODO
 
-- [ ] Résumé JSON schema
+- [x] Résumé JSON schema ([`schema.json`](schema.json))
 - [ ] Example Vue template for the web workflow
 - [ ] Example MD/HTML5 template for the pandoc workflow
 - [ ] pandoc preprocessor to allow Markdown in the field of the json, then preprocess to the target language in each workflow.

@@ -1,4 +1,6 @@
 {
+    "$schema": "https://raw.githubusercontent.com/avivace/j2-resume/master/schema.json",
+
     "name": "Maximilian Mustermann",
     "address": "Wien, Austria",
     "age": "44",

@@ -1,6 +1,6 @@
 ---
 title: Data format
-summary: Every field the templates use, and the two LaTeX macros available in the text.
+summary: Every field the templates use, the JSON Schema that describes them, and the two LaTeX macros available in the text.
 weight: 3
 ---
 
@@ -57,6 +57,20 @@ Two macros are defined in every template:
 
 Data written for older versions, with company and location in one `place` field (`place: \company{Arcadia City Administration}, Gallifrey`), still renders as before.
 
+## Schema
+
+[`schema.json`](https://github.com/avivace/j2-resume/blob/master/schema.json) is a [JSON Schema](https://json-schema.org/) of every field above. Editors use it to complete field names and flag typos, and agents can read it to know what a CV can contain. `sample.json` points to it with its `$schema` field; in a YAML file, make this the first line:
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/avivace/j2-resume/master/schema.json
+```
+
+To check a file from the command line, with [check-jsonschema](https://check-jsonschema.readthedocs.io/):
+
+```bash
+uvx check-jsonschema --schemafile schema.json data.yaml
+```
+
 ## Editing with agents and scripts
 
-Because the whole CV is one structured file with a documented set of fields, it is easy to change programmatically. An AI agent can add a new job, reorder entries or tailor the skills for an application, and a script can merge data from elsewhere, all without touching any LaTeX. Rebuild the PDF and the layout adapts.
+Because the whole CV is one structured file with a documented set of fields and a schema, it is easy to change programmatically. An AI agent can add a new job, reorder entries or tailor the skills for an application, and a script can merge data from elsewhere, all without touching any LaTeX. Rebuild the PDF and the layout adapts.
