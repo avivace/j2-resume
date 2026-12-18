@@ -167,6 +167,10 @@ xelatex resume.tex
 
 If you wish to remain sane, something like [pandoc-resume](https://github.com/mszep/pandoc_resume) could fit your use-case with less effort (BUT it doesn't provide a serialized data source, it's markdown).
 
+## License
+
+J2-résumé is free software, released under the [GNU General Public License v3.0](LICENSE).
+
 ## References
 
 Various resources, links and threads examined for the project.
