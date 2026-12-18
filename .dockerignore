@@ -1,0 +1,6 @@
+# the image only needs j2tex.py, res.cls, the templates and docker/
+*
+!j2tex.py
+!res.cls
+!template-*.tex
+!docker/
