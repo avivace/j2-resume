@@ -1,8 +1,23 @@
 ---
 title: Getting started
-summary: Install the requirements, copy the example data and build your first PDF.
+summary: Build your first PDF with the Docker image, or install the requirements and build it locally.
 weight: 1
 ---
+
+## With Docker
+
+The image at `ghcr.io/avivace/j2-resume` has everything installed, so you can skip the requirements below. In the folder with your data:
+
+```bash
+curl -O https://raw.githubusercontent.com/avivace/j2-resume/master/sample.json
+docker run --rm -v "$PWD:/cv" ghcr.io/avivace/j2-resume sample.json
+```
+
+This writes `resume.pdf` next to the data file, in the [timeline layout]({{< ref "layouts.md" >}}). Pass the layout as a second argument, `timeline`, `single` or `plain`, and point it to your own JSON or YAML data:
+
+```bash
+docker run --rm -v "$PWD:/cv" ghcr.io/avivace/j2-resume data.yaml plain
+```
 
 ## Requirements
 
