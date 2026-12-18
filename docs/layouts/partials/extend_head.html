@@ -1,2 +1,4 @@
-{{- /* the site's own stylesheet, after the theme's */ -}}
-<link rel="stylesheet" href="{{ "custom.css" | relURL }}">
+{{- /* the site's own stylesheet, after the theme's; fingerprinted, so a changed stylesheet gets a new URL and no browser keeps the old one */ -}}
+{{- with resources.Get "css/custom.css" | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
