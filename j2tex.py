@@ -64,8 +64,21 @@ def render(input_file, template_file, output_file):
     template = latex_jinja_env.get_template(template_file)
 
     with open(input_file, 'r') as file:
+        text = file.read()
+
+    # the data source can be JSON or YAML (by file extension)
+    if input_file.endswith(('.yaml', '.yml')):
         try:
-            data = json.loads(file.read())
+            import yaml
+        except ImportError:
+            sys.exit("Reading YAML needs PyYAML: pip install pyyaml (Debian: python3-yaml)")
+        try:
+            data = yaml.safe_load(text)
+        except yaml.YAMLError as err:
+            sys.exit("Not a valid YAML: %s" % err)
+    else:
+        try:
+            data = json.loads(text)
         except ValueError:
             sys.exit("Not a valid JSON")
 
